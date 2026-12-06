@@ -198,7 +198,7 @@ body:not(.expert) .gcontrat{grid-template-columns:repeat(4,1fr);}
 body:not(.expert) .gvers2{grid-template-columns:repeat(3,1fr);}
 body:not(.expert) .grdt{grid-template-columns:repeat(2,1fr);}
 body:not(.expert) .gfrais{grid-template-columns:repeat(3,1fr);}
-body:not(.expert) .galloc{grid-template-columns:1fr;}
+@media(min-width:901px){body:not(.expert) .galloc{grid-template-columns:1.45fr 1fr;}}
 @media(max-width:900px){
   body:not(.expert) .gcontrat,body:not(.expert) .gvers2,
   body:not(.expert) .grdt,body:not(.expert) .gfrais{grid-template-columns:1fr 1fr;}
@@ -209,7 +209,6 @@ body:not(.expert) .galloc{grid-template-columns:1fr;}
 }
 
 footer{border-top:1px solid var(--bd);padding:18px 30px;text-align:center;font-size:10.5px;color:var(--muted);}
-footer .loca-credit{display:block;font-style:italic;font-size:9.5px;margin-top:5px;color:#aab;opacity:.75;}
 
 @media print{
   header,.no-print,footer .top,.tools{display:none!important;}
@@ -229,10 +228,88 @@ footer .loca-credit{display:block;font-style:italic;font-size:9.5px;margin-top:5
   .row{grid-template-columns:1fr 1fr 34px;} .row.r3{grid-template-columns:1fr 1fr 34px;}
   .info .tip{position:absolute;left:-4px;width:calc(100vw - 48px);max-width:none;}
 }
+
+/* ── saisie de dates (mois + année) ── */
+.dt{display:grid;grid-template-columns:1fr 76px;gap:6px;}
+.dt select,.dt input{min-width:0;}
+.rowgrid{display:grid;grid-template-columns:1fr 130px;gap:8px;}
+.badge.part{background:rgba(107,122,141,.15);color:#54637A;}
+
+/* ── grilles du mode simplifié ── */
+body:not(.expert) .grdt{grid-template-columns:repeat(4,1fr);}
+body:not(.expert) #rowPreserve>div:last-child{grid-column:span 4;}
+
+/* ── onglet Méthode et documentation ── */
+.docnav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px;}
+.docnav a{font-size:11px;font-weight:600;letter-spacing:.4px;color:var(--hero);
+  background:var(--w);border:1px solid var(--bd);border-radius:20px;padding:6px 14px;
+  text-decoration:none;transition:all .15s;}
+.docnav a:hover{background:var(--hero);color:#fff;border-color:var(--hero);}
+
+.doc{font-size:12.5px;line-height:1.75;color:var(--text);padding-bottom:20px;}
+.doc h3{font-family:'Playfair Display',serif;font-size:14px;font-weight:600;color:var(--navy);
+  margin:22px 0 9px;padding-bottom:6px;border-bottom:1px solid var(--pearl);}
+.doc h3:first-child{margin-top:4px;}
+.doc p{margin:0 0 10px;}
+.doc ul,.doc ol{margin:0 0 12px 20px;}
+.doc li{margin-bottom:6px;}
+.doc ol.steps{counter-reset:s;list-style:none;margin-left:0;}
+.doc ol.steps li{counter-increment:s;position:relative;padding-left:30px;margin-bottom:8px;}
+.doc ol.steps li::before{content:counter(s);position:absolute;left:0;top:1px;width:20px;height:20px;
+  border-radius:50%;background:var(--hero);color:#fff;font-size:10.5px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;}
+.doc table.mini{width:100%;border-collapse:collapse;margin:4px 0 14px;font-size:12px;}
+.doc table.mini th{text-align:left;vertical-align:top;width:170px;padding:8px 12px 8px 0;
+  font-weight:600;color:var(--hero);border-bottom:1px solid var(--pearl);
+  text-transform:none;letter-spacing:0;font-size:12px;}
+.doc table.mini td{padding:8px 0;border-bottom:1px solid var(--pearl);line-height:1.65;}
+.doc .tab-h{font-family:'Sora',sans-serif;font-size:9.5px;font-weight:700;letter-spacing:1.3px;
+  text-transform:uppercase;color:var(--muted);margin:16px 0 4px;}
+.doc .fx{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;
+  background:#EEF1FA;color:var(--hero);padding:1px 5px;border-radius:3px;}
+.doc .formule{background:#F4F6FC;border-left:3px solid var(--hero);border-radius:4px;
+  padding:14px 18px;margin:10px 0 14px;font-size:13px;color:var(--navy);
+  display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;}
+.doc .frac{display:inline-flex;flex-direction:column;text-align:center;vertical-align:middle;}
+.doc .frac span:first-child{border-bottom:1px solid var(--navy);padding:0 6px 2px;}
+.doc .frac span:last-child{padding:2px 6px 0;}
+.doc .warn-inline{background:#FFFBEF;border:1px solid #F0D89A;border-radius:4px;
+  padding:11px 14px;margin:12px 0;color:#6B5B2E;font-size:12px;line-height:1.7;}
+.doc .warn-inline strong{color:#4A3F1C;}
+.doc .exemple{border:1px solid var(--bd);border-left:3px solid var(--gold);border-radius:5px;
+  padding:14px 16px;margin-bottom:14px;background:#FCFBF8;}
+.doc .ex-t{font-family:'Playfair Display',serif;font-size:13px;font-weight:600;
+  color:var(--navy);margin-bottom:8px;}
+.doc .exemple p{margin-bottom:7px;font-size:12px;}
+.doc .ex-c{color:var(--hero);font-weight:500;margin-bottom:0!important;}
+.doc ul.limites{list-style:none;margin-left:0;}
+.doc ul.limites li{padding-left:18px;position:relative;margin-bottom:8px;}
+.doc ul.limites li::before{content:'—';position:absolute;left:0;color:var(--gold);font-weight:700;}
+.doc .rappel{font-style:italic;color:var(--muted);font-size:11.5px;border-top:1px solid var(--pearl);
+  padding-top:12px;margin-top:4px;}
+@media(max-width:700px){
+  .doc table.mini th{display:block;width:auto;border-bottom:none;padding-bottom:2px;}
+  .doc table.mini td{display:block;padding-top:0;}
+}
+
+/* ── info-bulles ──
+   L'icône passe en position statique : la bulle se cale dans le corps de carte,
+   verticalement à hauteur de la ligne survolée. Son décalage horizontal est
+   calculé à l'ouverture (placerBulle) pour qu'elle s'ouvre sous son icône tout
+   en restant dans le cadre. */
+.cb{position:relative;}
+.info{position:static;}
+.info .tip{left:0;right:auto;top:auto;margin-top:4px;
+  width:340px;max-width:calc(100% - 28px);}
+.info .tip::before{left:-10px;right:-10px;height:14px;top:-14px;}
+@media(max-width:560px){ .info .tip{width:auto;right:14px;} }
+
+/* dégradé du curseur d'allocation : valeur par défaut alignée sur 60 % */
+.alloc input[type=range]{background:linear-gradient(90deg,var(--euro) 0%,var(--euro) var(--p,60%),var(--uc) var(--p,60%),var(--uc) 100%);}
 </style>
 <style>
 /* ═══════════════════════════════════════════════════════════
-   Logo LOCA — prisme filaire révélé par l'inclinaison
+   Logo — prisme filaire révélé par l'inclinaison
    Au repos : plaque unique à 0,19, parfaitement droite.
    Au survol du logo : le volume se déploie et suit le pointeur.
    ═══════════════════════════════════════════════════════════ */
@@ -299,7 +376,11 @@ header > *:not(.h-logo){position:relative;z-index:1;}
     </button>
     <button class="tool" data-tool="obj">
       <div class="tt">Objectif de revenus nets</div>
-      <div class="td">« Pour retirer 2 000 € nets par mois à partir de 2041, combien dois-je verser ? »</div>
+      <div class="td">« Pour retirer 2 000 € nets par mois à partir de janvier 2042, combien dois-je verser ? »</div>
+    </button>
+    <button class="tool" data-tool="doc">
+      <div class="tt">Méthode et documentation</div>
+      <div class="td">Ce que calcule l'outil, comment, et la fiche de rappel sur la fiscalité du contrat.</div>
     </button>
   </div>
 
@@ -319,22 +400,25 @@ header > *:not(.h-logo){position:relative;z-index:1;}
     <div class="ch"><h2>Le contrat</h2><span class="sub">Recalcul automatique à chaque modification</span></div>
     <div class="cb">
       <div class="grid5 gcontrat">
-        <div class="sf">
-          <label for="anneeDeb">Première année</label>
-          <input type="number" id="anneeDeb" value="2026" min="1990" max="2100" step="1">
+        <div>
+          <label for="moisDeb">Date d'effet de la projection<span class="info" tabindex="0" role="button" aria-label="Aide date d'effet">i<span class="tip" role="tooltip">
+            <span class="l">Premier mois simulé. Le versement initial est réputé effectué au <b>premier jour de ce mois</b>.</span>
+            <span class="l">Le calendrier est réel : les arrêtés de fin d'année — prélèvements sociaux du fonds en euros, abattement annuel, rééquilibrage — tombent au <b>31 décembre civil</b>, et non à l'anniversaire du contrat. Une projection qui démarre en cours d'année comporte donc une première ligne partielle.</span>
+          </span></span></label>
+          <div class="dt"><select class="mois" id="moisDeb"></select><input type="number" id="anneeDeb" value="2027" min="1990" max="2100" step="1"></div>
         </div>
         <div class="sf">
           <label for="duree">Durée de projection</label>
           <input type="number" id="duree" value="25" min="1" max="60" step="1"><span class="u">ans</span>
         </div>
-        <div class="sf x-adv">
-          <label for="anciennete">Ancienneté déjà acquise<span class="info" tabindex="0" role="button" aria-label="Aide ancienneté">i<span class="tip" role="tooltip">
-            <span class="l">Nombre d'années déjà courues depuis le <b>premier versement</b> sur le contrat, à la première année de la projection.</span>
-            <span class="l">Saisissez <b>0</b> pour une souscription neuve. Saisissez <b>6</b> pour un contrat ouvert en 2020 : le seuil des huit ans sera franchi en cours de projection et les taux basculeront automatiquement.</span>
+        <div class="x-adv">
+          <label for="moisSousc">Date du premier versement<span class="info" tabindex="0" role="button" aria-label="Aide antériorité">i<span class="tip" role="tooltip">
+            <span class="l">Origine de l'<b>antériorité fiscale</b>. Sur un contrat déjà ouvert, saisissez ici la date du premier versement : le seuil des huit ans sera franchi en cours de projection et les taux basculeront automatiquement au bon mois.</span>
+            <span class="l">Pour une souscription neuve, laissez la date d'effet de la projection.</span>
             <span class="sep"></span>
-            <span class="l">L'antériorité fiscale s'apprécie à la date du <b>premier versement</b>, quelle que soit la date des primes ultérieures (CGI, art. 125-0 A).</span>
+            <span class="l">L'antériorité s'apprécie à la date du <b>premier versement</b>, quelle que soit la date des primes ultérieures (CGI, art. 125-0 A).</span>
           </span></span></label>
-          <input type="number" id="anciennete" value="0" min="0" max="60" step="1"><span class="u">ans</span>
+          <div class="dt"><select class="mois" id="moisSousc"></select><input type="number" id="anneeSousc" value="2027" min="1900" max="2100" step="1"></div>
         </div>
         <div>
           <label>Foyer fiscal<span class="info" tabindex="0" role="button" aria-label="Aide abattement">i<span class="tip" role="tooltip">
@@ -375,7 +459,7 @@ header > *:not(.h-logo){position:relative;z-index:1;}
     <details class="adv x-adv">
       <summary>Contrat déjà existant, autres contrats du foyer, options fiscales</summary>
       <div class="cb" style="padding-top:4px">
-        <div class="blk-title">Encours déjà constitué au démarrage de la projection</div>
+        <div class="blk-title">Encours déjà constitué à la date d'effet de la projection</div>
         <div class="grid4">
           <div class="sf">
             <label for="encoursInit">Valeur de rachat actuelle</label>
@@ -438,7 +522,9 @@ header > *:not(.h-logo){position:relative;z-index:1;}
     <div class="cb">
       <div class="grid4">
         <div class="sf">
-          <label for="vInit">Versement initial</label>
+          <label for="vInit">Versement initial<span class="info" tabindex="0" role="button" aria-label="Aide versement initial">i<span class="tip" role="tooltip">
+            <span class="l">Versé au premier jour du mois d'effet de la projection.</span>
+          </span></span></label>
           <input type="number" id="vInit" value="100000" min="0" step="1000"><span class="u">€</span>
         </div>
         <div class="sf">
@@ -456,19 +542,21 @@ header > *:not(.h-logo){position:relative;z-index:1;}
         </div>
         <div class="sf">
           <label for="vpIdx">Indexation annuelle<span class="info" tabindex="0" role="button" aria-label="Aide indexation">i<span class="tip" role="tooltip">
-            <span class="l">Revalorisation appliquée au versement programmé à chaque date anniversaire. Sert à modéliser une progression de l'effort d'épargne parallèle aux revenus.</span>
+            <span class="l">Revalorisation appliquée au versement programmé chaque 1<sup>er</sup> janvier. Sert à modéliser une progression de l'effort d'épargne parallèle aux revenus.</span>
           </span></span></label>
           <input type="number" id="vpIdx" value="0" min="-10" max="15" step="0.5"><span class="u">%</span>
         </div>
       </div>
       <div class="grid4 gvers2 mt">
-        <div class="sf">
-          <label for="vpDeb">Versements de l'année</label>
-          <input type="number" id="vpDeb" value="1" min="1" max="60" step="1"><span class="u">n°</span>
+        <div>
+          <label for="vpMoisDeb">Premier versement programmé<span class="info" tabindex="0" role="button" aria-label="Aide calendrier des versements">i<span class="tip" role="tooltip">
+            <span class="l">La périodicité se compte <b>à partir de cette date</b> : un versement trimestriel démarrant en février tombe en février, mai, août et novembre.</span>
+          </span></span></label>
+          <div class="dt"><select class="mois" id="vpMoisDeb"></select><input type="number" id="vpAnneeDeb" value="2027" min="1990" max="2100" step="1"></div>
         </div>
-        <div class="sf">
-          <label for="vpFin">à l'année incluse</label>
-          <input type="number" id="vpFin" value="15" min="1" max="60" step="1"><span class="u">n°</span>
+        <div>
+          <label for="vpMoisFin">Dernier versement programmé</label>
+          <div class="dt"><select class="mois" data-def="12" id="vpMoisFin"></select><input type="number" id="vpAnneeFin" value="2041" min="1990" max="2100" step="1"></div>
         </div>
         <div class="sf">
           <label for="fraisVers">Frais sur versement<span class="info" tabindex="0" role="button" aria-label="Aide frais sur versement">i<span class="tip" role="tooltip">
@@ -476,11 +564,11 @@ header > *:not(.h-logo){position:relative;z-index:1;}
             <span class="l">Conséquence souvent ignorée : les frais d'entrée créent une <b>moins-value fiscale immédiate</b> que la capitalisation devra d'abord effacer avant que le moindre produit ne devienne imposable.</span>
             <span class="l">Exemple — 100 000 € versés à 3 % de frais : 97 000 € investis, mais 100 000 € de primes opposables à l'administration.</span>
           </span></span></label>
-          <input type="number" id="fraisVers" value="2" min="0" max="10" step="0.1"><span class="u">%</span>
+          <input type="number" id="fraisVers" value="1" min="0" max="10" step="0.1"><span class="u">%</span>
         </div>
         <div class="sf x-adv">
           <label for="fraisVersProg">Frais sur versements programmés</label>
-          <input type="number" id="fraisVersProg" value="2" min="0" max="10" step="0.1"><span class="u">%</span>
+          <input type="number" id="fraisVersProg" value="1" min="0" max="10" step="0.1"><span class="u">%</span>
         </div>
       </div>
 
@@ -498,19 +586,21 @@ header > *:not(.h-logo){position:relative;z-index:1;}
         <div>
           <label>Répartition cible fonds en euros / unités de compte</label>
           <div class="alloc">
-            <input type="range" id="alloc" min="0" max="100" step="5" value="70">
-            <span class="allocv"><i style="background:var(--euro)"></i><b id="allocE">70</b> % euro &nbsp;·&nbsp; <i style="background:var(--uc)"></i><b id="allocU">30</b> % UC</span>
+            <input type="range" id="alloc" min="0" max="100" step="5" value="60">
+            <span class="allocv"><i style="background:var(--euro)"></i><b id="allocE">60</b> % euro &nbsp;·&nbsp; <i style="background:var(--uc)"></i><b id="allocU">40</b> % UC</span>
           </div>
-          <div class="hint">Les produits sont réinvestis selon cette clé ; la répartition est donc rétablie chaque 31 décembre.</div>
+          <div class="hint" id="hintAlloc"></div>
         </div>
-        <div class="x-adv">
+        <div>
           <label>Gestion de la dérive<span class="info" tabindex="0" role="button" aria-label="Aide rééquilibrage">i<span class="tip" role="tooltip">
-            <span class="l"><b>Rééquilibrage annuel</b> — la clé cible est rétablie chaque 31 décembre par arbitrage. C'est l'hypothèse retenue par défaut, cohérente avec un réinvestissement des produits selon la clé.</span>
-            <span class="l"><b>Laisser dériver</b> — chaque poche capitalise pour son compte. Si les UC surperforment, leur poids augmente et la base des prélèvements sociaux annuels diminue mécaniquement : l'écart de fiscalité peut être significatif sur vingt ans.</span>
+            <span class="l"><b>Laisser dériver</b> — chaque poche capitalise pour son compte. Si les UC surperforment, leur poids augmente d'année en année. C'est le comportement réel d'un contrat sans mandat d'arbitrage, et l'hypothèse retenue par la plupart des logiciels métier.</span>
+            <span class="l"><b>Rééquilibrage annuel</b> — la clé cible est rétablie chaque 31 décembre par arbitrage. L'allocation affichée reste donc valable sur toute la projection.</span>
+            <span class="sep"></span>
+            <span class="l">L'écart n'est pas que cosmétique : à mesure que la poche euro s'allège, la base des prélèvements sociaux prélevés chaque 31 décembre diminue, et le contrat capitalise un peu mieux. Sur vingt ans, la différence se voit.</span>
           </span></span></label>
           <div class="tgg">
-            <button class="tg on" data-g="reb" data-v="oui">Rééquilibrage annuel</button>
-            <button class="tg" data-g="reb" data-v="non">Laisser dériver</button>
+            <button class="tg" data-g="reb" data-v="oui">Rééquilibrage annuel</button>
+            <button class="tg on" data-g="reb" data-v="non">Laisser dériver</button>
           </div>
         </div>
       </div>
@@ -518,10 +608,26 @@ header > *:not(.h-logo){position:relative;z-index:1;}
       <div class="grid4 grdt mt">
         <div class="sf">
           <label for="rEuro">Rendement du fonds en euros</label>
-          <input type="number" id="rEuro" value="2.6" min="-5" max="15" step="0.1"><span class="u">%</span>
+          <input type="number" id="rEuro" value="3" min="-5" max="15" step="0.1"><span class="u">%</span>
+        </div>
+        <div class="sf">
+          <label for="rUC">Rendement des unités de compte</label>
+          <input type="number" id="rUC" value="5" min="-15" max="25" step="0.25"><span class="u">%</span>
+        </div>
+        <div class="x-simple" style="grid-column:span 2">
+          <label>Les rendements saisis sont<span class="info" tabindex="0" role="button" aria-label="Aide convention de frais">i<span class="tip" role="tooltip">
+            <span class="l"><b>Nets de frais de gestion</b> — le taux saisi est celui que verra l'épargnant sur son relevé, frais du contrat déjà déduits. C'est la convention des taux servis publiés par les assureurs et celle de la plupart des logiciels métier. Les champs de frais de gestion disparaissent alors : il n'y a plus rien à prélever.</span>
+            <span class="l"><b>Bruts de frais de gestion</b> — le taux saisi est la performance avant frais du contrat, que l'outil ampute ensuite du taux de frais que vous indiquez.</span>
+            <span class="sep"></span>
+            <span class="l">Un même jeu de chiffres saisi sous l'une puis l'autre convention donne des résultats très différents : sur vingt ans, 1 % de frais représente de l'ordre d'un cinquième du capital final. Le mode expert permet de régler la convention <b>support par support</b>.</span>
+          </span></span></label>
+          <div class="tgg">
+            <button class="tg on" data-g="convFrais" data-v="net">Nets de frais de gestion</button>
+            <button class="tg" data-g="convFrais" data-v="brut">Bruts de frais de gestion</button>
+          </div>
         </div>
         <div class="x-adv">
-          <label>Ce taux est<span class="info" tabindex="0" role="button" aria-label="Aide rendement euro">i<span class="tip" role="tooltip">
+          <label>Fonds en euros — ce taux est<span class="info" tabindex="0" role="button" aria-label="Aide rendement euro">i<span class="tip" role="tooltip">
             <span class="l">Le taux servi publié par un assureur (« 2,60 % en 2025 ») est en principe <b>net de frais de gestion</b> et <b>brut de prélèvements sociaux</b>.</span>
             <span class="l">Retenir « net de frais » et laisser l'outil prélever les 17,2 % au 31 décembre reproduit exactement ce que voit l'épargnant sur son relevé.</span>
             <span class="l">Choisir « brut de frais » n'a de sens que si vous saisissez un rendement d'actif général avant frais du contrat.</span>
@@ -531,12 +637,8 @@ header > *:not(.h-logo){position:relative;z-index:1;}
             <button class="tg" data-g="euroNet" data-v="brut">Brut de frais</button>
           </div>
         </div>
-        <div class="sf">
-          <label for="rUC">Rendement des unités de compte</label>
-          <input type="number" id="rUC" value="6" min="-15" max="25" step="0.25"><span class="u">%</span>
-        </div>
         <div class="x-adv">
-          <label>Ce taux est</label>
+          <label>Unités de compte — ce taux est</label>
           <div class="tgg">
             <button class="tg" data-g="ucNet" data-v="net">Net de frais</button>
             <button class="tg on" data-g="ucNet" data-v="brut">Brut de frais</button>
@@ -545,22 +647,22 @@ header > *:not(.h-logo){position:relative;z-index:1;}
         </div>
       </div>
 
-      <div class="grid4 gfrais mt">
-        <div class="sf x-adv">
+      <div class="grid4 gfrais mt" id="rowFrais">
+        <div class="sf" id="wrapFgEuro">
           <label for="fgEuro">Frais de gestion — fonds en euros</label>
           <input type="number" id="fgEuro" value="0.6" min="0" max="4" step="0.05"><span class="u">%/an</span>
         </div>
-        <div class="sf">
+        <div class="sf" id="wrapFgUC">
           <label for="fgUC">Frais de gestion — unités de compte</label>
           <input type="number" id="fgUC" value="0.8" min="0" max="4" step="0.05"><span class="u">%/an</span>
         </div>
-        <div class="sf">
+        <div class="sf x-adv">
           <label for="inflation">Inflation<span class="info" tabindex="0" role="button" aria-label="Aide inflation">i<span class="tip" role="tooltip">
-            <span class="l">Sert uniquement à exprimer le capital et les rachats en <b>euros d'aujourd'hui</b>, en complément des montants nominaux. Sans effet sur la fiscalité.</span>
+            <span class="l">Sert à exprimer le capital et les rachats en <b>euros d'aujourd'hui</b>, en complément des montants nominaux, et à indexer le capital de référence lorsque les rachats sont plafonnés aux intérêts. Sans effet sur la fiscalité.</span>
           </span></span></label>
           <input type="number" id="inflation" value="2" min="0" max="10" step="0.25"><span class="u">%/an</span>
         </div>
-        <div>
+        <div class="x-adv">
           <label>Affichage des montants</label>
           <div class="tgg">
             <button class="tg on" data-g="euros" data-v="cour">Euros courants</button>
@@ -573,7 +675,7 @@ header > *:not(.h-logo){position:relative;z-index:1;}
 
   <!-- ---------- RACHATS ---------- -->
   <div class="card gold no-print">
-    <div class="ch"><h2>Rachats</h2><span class="sub">Le montant peut être piloté en brut versé ou en net réellement encaissé</span></div>
+    <div class="ch"><h2>Rachats</h2><span class="sub">Le montant peut être piloté en brut désinvesti, en net encaissé, ou plafonné aux intérêts</span></div>
     <div class="cb">
       <div class="grid4">
         <div>
@@ -591,7 +693,7 @@ header > *:not(.h-logo){position:relative;z-index:1;}
           <label>Pilotage du rachat<span class="info" tabindex="0" role="button" aria-label="Aide pilotage du rachat">i<span class="tip" role="tooltip">
             <span class="l"><b>Brut</b> — la somme désinvestie du contrat. L'impôt et les prélèvements sociaux s'y imputent : l'épargnant encaisse moins.</span>
             <span class="l"><b>Net</b> — l'outil résout à l'envers et calcule, échéance par échéance, le rachat brut à demander pour que le virement reçu corresponde exactement au montant souhaité.</span>
-            <span class="l"><b>Intérêts générés</b> — le rachat brut est égal à la performance produite depuis l'entrée en phase de retrait : le capital nominal reste intact. Le montant par échéance devient une résultante, pas une donnée.</span>
+            <span class="l"><b>Intérêts générés</b> — le rachat brut est égal à la performance produite depuis l'entrée en phase de retrait : le capital reste intact. Le montant par échéance devient une résultante, pas une donnée.</span>
           </span></span></label>
           <div class="tgg">
             <button class="tg" data-g="rBase" data-v="brut">Brut</button>
@@ -610,13 +712,16 @@ header > *:not(.h-logo){position:relative;z-index:1;}
         </div>
       </div>
       <div class="grid4 mt">
-        <div class="sf">
-          <label for="rDeb">Rachats de l'année</label>
-          <input type="number" id="rDeb" value="16" min="1" max="60" step="1"><span class="u">n°</span>
+        <div>
+          <label for="rMoisDeb">Premier rachat<span class="info" tabindex="0" role="button" aria-label="Aide calendrier des rachats">i<span class="tip" role="tooltip">
+            <span class="l">Le rachat est réputé opéré en <b>fin de mois</b>, après la capitalisation de la période. La périodicité se compte à partir de cette date.</span>
+            <span class="l">Décaler le premier rachat au-delà du huitième anniversaire du contrat est presque toujours le premier levier d'optimisation à examiner.</span>
+          </span></span></label>
+          <div class="dt"><select class="mois" id="rMoisDeb"></select><input type="number" id="rAnneeDeb" value="2042" min="1990" max="2100" step="1"></div>
         </div>
-        <div class="sf">
-          <label for="rFin">à l'année incluse</label>
-          <input type="number" id="rFin" value="25" min="1" max="60" step="1"><span class="u">n°</span>
+        <div>
+          <label for="rMoisFin">Dernier rachat</label>
+          <div class="dt"><select class="mois" data-def="12" id="rMoisFin"></select><input type="number" id="rAnneeFin" value="2051" min="1990" max="2100" step="1"></div>
         </div>
         <div class="sf">
           <label for="rIdx">Indexation annuelle</label>
@@ -635,7 +740,7 @@ header > *:not(.h-logo){position:relative;z-index:1;}
       </div>
 
       <div class="grid4 mt" id="rowPreserve" style="display:none">
-        <div>
+        <div class="x-adv">
           <label>Capital à préserver<span class="info" tabindex="0" role="button" aria-label="Aide capital préservé">i<span class="tip" role="tooltip">
             <span class="l"><b>En euros courants</b> — seul le capital nominal est maintenu. Le pouvoir d'achat du contrat et du revenu qu'il sert s'érodent chaque année du montant de l'inflation.</span>
             <span class="l"><b>En euros constants</b> — le capital de référence est indexé sur l'inflation : le rachat ne prélève que le rendement réel. Le revenu servi est plus faible, mais il se maintient dans la durée.</span>
@@ -646,7 +751,7 @@ header > *:not(.h-logo){position:relative;z-index:1;}
           </div>
         </div>
         <div style="grid-column:span 3;align-self:end">
-          <div class="note" style="margin-bottom:0">Le montant par échéance et l'indexation sont désactivés : le rachat est calculé comme <strong>la différence entre la valeur du contrat et le capital de référence</strong>, arrêtée à chaque échéance. Aucune performance, aucun rachat.</div>
+          <div class="note" style="margin-bottom:0">Le montant par échéance et l'indexation sont désactivés : le rachat est calculé comme <strong>la différence entre la valeur du contrat et le capital de référence</strong>, arrêtée à chaque échéance. Ce capital de référence est figé à l'entrée en phase de retrait, au plus élevé de la valeur du contrat et des primes brutes versées non encore remboursées. En l'absence de performance, aucun rachat n'est opéré.</div>
         </div>
       </div>
 
@@ -674,17 +779,18 @@ header > *:not(.h-logo){position:relative;z-index:1;}
   </div>
 
   <div class="card">
-    <div class="ch"><h2>Détail annuel</h2><span class="sub">Une ligne par exercice — le liseré doré signale les années à plus de huit ans d'ancienneté</span></div>
+    <div class="ch"><h2>Détail annuel</h2><span class="sub">Une ligne par année civile — le liseré doré signale les années où le contrat a dépassé huit ans</span></div>
     <div class="tscroll"><table class="det" id="tblDet"></table></div>
     <div class="actions no-print">
-      <button class="btn" id="btnCsv">Exporter en CSV</button>
+      <button class="btn" id="btnWord">Exporter en Word</button>
+      <button class="btn ghost" id="btnCsv">Exporter en CSV</button>
       <button class="btn ghost" id="btnPrint">Imprimer / PDF</button>
       <button class="btn ghost" id="btnReset">Réinitialiser</button>
     </div>
   </div>
 
   <div class="card">
-    <div class="ch"><h2>Méthode et limites</h2></div>
+    <div class="ch"><h2>Hypothèses retenues pour cette simulation</h2></div>
     <div class="cb"><div class="foot-note" id="method"></div></div>
   </div>
 </div>
@@ -741,13 +847,13 @@ header > *:not(.h-logo){position:relative;z-index:1;}
       </div>
 
       <div class="grid4 mt">
-        <div class="sf">
-          <label for="oDebRach">Premiers rachats en année</label>
-          <input type="number" id="oDebRach" value="16" min="1" max="60" step="1"><span class="u">n°</span>
+        <div>
+          <label for="oMoisDeb">Premier rachat</label>
+          <div class="dt"><select class="mois" id="oMoisDeb"></select><input type="number" id="oAnneeDeb" value="2042" min="1990" max="2100" step="1"></div>
         </div>
-        <div class="sf">
-          <label for="oFinRach">Derniers rachats en année</label>
-          <input type="number" id="oFinRach" value="35" min="1" max="60" step="1"><span class="u">n°</span>
+        <div>
+          <label for="oMoisFin">Dernier rachat</label>
+          <div class="dt"><select class="mois" data-def="12" id="oMoisFin"></select><input type="number" id="oAnneeFin" value="2061" min="1990" max="2100" step="1"></div>
         </div>
         <div class="sf" id="oResidWrap">
           <label for="oResid">Capital résiduel visé au terme<span class="info" tabindex="0" role="button" aria-label="Aide capital résiduel">i<span class="tip" role="tooltip">
@@ -791,18 +897,197 @@ header > *:not(.h-logo){position:relative;z-index:1;}
   </div>
 </div>
 
+<!-- ============================ PANNEAU DOCUMENTATION ============================ -->
+<div class="panel" id="panel-doc">
+
+  <div class="docnav no-print">
+    <a href="#doc-moteur">Le moteur de calcul</a>
+    <a href="#doc-fisc">Fiscalité des rachats</a>
+    <a href="#doc-ps">Prélèvements sociaux</a>
+    <a href="#doc-exemples">Exemples chiffrés</a>
+    <a href="#doc-limites">Limites</a>
+  </div>
+
+  <!-- ─────────────── LE MOTEUR ─────────────── -->
+  <div class="card" id="doc-moteur">
+    <div class="ch"><h2>Le moteur de calcul</h2><span class="sub">Ce que l'outil fait, dans l'ordre où il le fait</span></div>
+    <div class="cb doc">
+
+      <h3>Le pas de temps</h3>
+      <p>La simulation avance <strong>mois par mois</strong>, sur un calendrier réel. Chaque mois se déroule dans cet ordre, et l'ordre n'est pas neutre :</p>
+      <ol class="steps">
+        <li><strong>Versements</strong>, en début de mois — initial, programmés, ponctuels. Les frais sur versement sont prélevés, le solde est réparti selon la clé euro/UC.</li>
+        <li><strong>Capitalisation</strong> de la période sur chacune des deux poches, au taux mensuel équivalent.</li>
+        <li><strong>Rachats</strong>, en fin de mois, après la capitalisation.</li>
+        <li><strong>Arrêté du 31 décembre</strong> — prélèvements sociaux sur les produits du fonds en euros, puis rééquilibrage de l'allocation si l'option est retenue.</li>
+      </ol>
+      <p>Le taux annuel est converti <em>actuariellement</em> : <span class="fx">(1 + t)<sup>1/12</sup> − 1</span>, et non proportionnellement. Un fonds à 3 % produit donc 3,00 % sur douze mois, et non 3,04 %.</p>
+      <p class="warn-inline">Les arrêtés annuels suivent l'<strong>année civile</strong>, pas l'anniversaire du contrat : c'est au 31 décembre que les prélèvements sociaux du fonds en euros sont dus, et c'est par année civile que s'apprécie l'abattement. Une projection qui démarre en cours d'année comporte donc une première ligne partielle, et c'est volontaire.</p>
+
+      <h3>L'antériorité fiscale</h3>
+      <p>Elle court à compter du <strong>premier versement</strong>, quelle que soit la date des primes ultérieures. Un rachat opéré en fin de mois bénéficie du régime des huit ans dès lors que <strong>96 mois révolus</strong> se sont écoulés depuis ce premier versement. Pour un contrat ouvert le 1<sup>er</sup> janvier 2027, le huitième anniversaire tombe le 1<sup>er</sup> janvier 2035 : un rachat de décembre 2034 relève encore du régime antérieur.</p>
+
+      <h3>Les frais</h3>
+      <table class="mini">
+        <tr><th>Frais sur versement</th><td>Prélevés à l'entrée. Ils réduisent le capital investi mais <strong>pas</strong> l'assiette fiscale : la prime versée s'entend frais compris. Ils créent donc une moins-value fiscale immédiate que la capitalisation doit d'abord effacer.</td></tr>
+        <tr><th>Frais de gestion</th><td>Prélevés sur l'encours au rythme mensuel, <strong>seulement</strong> si le rendement saisi est déclaré brut de frais. Déclaré net, le taux est appliqué tel quel et aucun frais n'est reprélevé.</td></tr>
+      </table>
+      <p class="warn-inline">C'est la source d'écart la plus fréquente avec un autre outil. Un taux servi publié par un assureur (« 2,60 % en 2025 ») est <strong>net de frais de gestion et brut de prélèvements sociaux</strong> : il doit être saisi en « net ». Une performance de support de fonds, elle, est nette des frais du fonds mais <strong>brute des frais du contrat</strong> : elle se saisit en « brut ». Saisir le même chiffre sous l'une puis l'autre convention change le capital final de l'ordre d'un cinquième sur vingt ans.</p>
+
+      <h3>Les trois pilotages de rachat</h3>
+      <table class="mini">
+        <tr><th>Brut</th><td>Le montant saisi est désinvesti du contrat. L'impôt et les prélèvements sociaux s'imputent dessus : l'épargnant encaisse moins que le montant affiché.</td></tr>
+        <tr><th>Net d'impôt</th><td>L'outil résout à l'envers, par dichotomie et échéance par échéance, le rachat brut dont le produit net correspond exactement au montant visé. C'est la logique d'un plan de revenus complémentaires.</td></tr>
+        <tr><th>Intérêts générés</th><td>Le rachat brut est égal à la différence entre la valeur du contrat et un <strong>capital de référence</strong>, figé à l'entrée en phase de retrait au plus élevé de la valeur du contrat et des primes brutes versées non encore remboursées. Un versement ultérieur relève ce seuil de son montant brut. En l'absence de performance, aucun rachat n'est opéré.</td></tr>
+      </table>
+      <p>Deux effets méritent d'être signalés au client lorsque les rachats sont plafonnés aux intérêts. D'abord, <strong>la première année de retrait est mécaniquement majorée</strong> : le prélèvement social annuel sur le fonds en euros n'ampute la valeur du contrat qu'au 31 décembre, de sorte que le premier exercice bénéficie d'un sursis. L'outil calibre donc sur la première année civile pleinement couverte par la phase de retrait. Ensuite, <strong>à capital nominal rigoureusement constant, le revenu net décroît</strong> : chaque rachat rembourse une fraction de primes, la part de primes du contrat s'amenuise, et la fraction taxable de chaque rachat augmente d'autant.</p>
+
+      <h3>Le module « objectif de revenus »</h3>
+      <p>Il reprend l'intégralité des hypothèses de l'onglet Projection et résout l'inconnue — versement mensuel ou capital initial — par dichotomie sur le moteur complet, et non par une formule fermée approchée. Les deux lectures sont donc rigoureusement cohérentes entre elles. La cible est la valeur résiduelle visée au terme, ou le revenu net de l'année de croisière lorsque les rachats sont plafonnés aux intérêts.</p>
+
+      <h3>Le taux de rendement interne</h3>
+      <p>Calculé sur les flux mensuels réels : versements bruts en négatif, rachats nets de fiscalité en positif, et valeur de rachat terminale <strong>nette de la fiscalité qu'un rachat total déclencherait</strong>. Il est donc directement comparable au TRI net d'un autre placement, ce que ne permet pas un rendement affiché brut.</p>
+    </div>
+  </div>
+
+  <!-- ─────────────── FISCALITÉ ─────────────── -->
+  <div class="card" id="doc-fisc">
+    <div class="ch"><h2>Fiscalité des rachats — fiche de rappel</h2><span class="sub">CGI art. 125-0 A et 200 A · paramètres au 1<sup>er</sup> janvier 2026</span></div>
+    <div class="cb doc">
+
+      <h3>Le principe</h3>
+      <p>L'assurance-vie n'est pas un placement exonéré : elle est un placement dont la <strong>base taxable est réduite</strong>. Tant qu'aucun rachat n'intervient, les produits capitalisent sans impôt sur le revenu. Au rachat, <strong>seule la fraction de produits comprise dans la somme retirée</strong> est imposée — jamais le capital remboursé.</p>
+
+      <h3>L'assiette : la règle du prorata</h3>
+      <p>Le produit imposable d'un rachat partiel se détermine par la formule de l'article 125-0 A, I du CGI :</p>
+      <div class="formule">produit imposable = rachat − <span class="frac"><span>primes versées nettes × rachat</span><span>valeur de rachat du contrat</span></span></div>
+      <p>Trois points de vigilance sur cette formule :</p>
+      <ul>
+        <li>les <strong>primes versées</strong> s'entendent frais compris, et diminuées de la part de primes déjà remboursée lors des rachats antérieurs ;</li>
+        <li>la <strong>valeur de rachat</strong> s'apprécie immédiatement avant le rachat, le contrat étant pris globalement — un contrat multi-supports ne se décompose pas poche par poche pour le calcul de l'assiette ;</li>
+        <li>lorsque le contrat est <strong>en moins-value</strong>, la part de primes réputée remboursée est plafonnée au montant du rachat, de sorte que l'assiette ne devienne pas négative.</li>
+      </ul>
+      <p>Conséquence pratique, souvent contre-intuitive : plus le contrat est jeune et chargé en frais d'entrée, plus la part de produits dans chaque rachat est faible — et plus le rachat est fiscalement indolore.</p>
+
+      <h3>Le taux d'impôt sur le revenu</h3>
+      <p>Il dépend de deux variables : la <strong>date du versement</strong> de la prime dont les produits sont issus, et l'<strong>ancienneté du contrat</strong> à la date du rachat.</p>
+
+      <div class="tab-h">Produits attachés aux primes versées depuis le 27 septembre 2017</div>
+      <table class="mini">
+        <tr><th>Moins de 8 ans</th><td><strong>12,8 %</strong> — prélèvement forfaitaire unique.</td></tr>
+        <tr><th>8 ans et plus</th><td><strong>7,5 %</strong> sur la fraction de produits correspondant aux primes n'excédant pas 150 000 €, <strong>12,8 %</strong> au-delà. La fraction au taux réduit se détermine par le rapport <span class="fx">(150 000 − primes antérieures au 27/09/2017) ÷ primes postérieures</span>, plafonné à 1.</td></tr>
+      </table>
+
+      <div class="tab-h">Produits attachés aux primes versées avant le 27 septembre 2017</div>
+      <table class="mini">
+        <tr><th>Moins de 4 ans</th><td><strong>35 %</strong> au titre de l'ancien prélèvement forfaitaire libératoire, ou barème sur option.</td></tr>
+        <tr><th>De 4 à 8 ans</th><td><strong>15 %</strong>, ou barème sur option.</td></tr>
+        <tr><th>8 ans et plus</th><td><strong>7,5 %</strong>, ou barème sur option.</td></tr>
+      </table>
+
+      <p class="warn-inline">Le seuil de <strong>150 000 €</strong> s'apprécie <strong>tous contrats confondus</strong> pour un même assuré, au 31 décembre de l'année précédant le rachat. Il n'est <strong>pas doublé</strong> pour un couple. C'est l'erreur la plus courante sur les dossiers importants : renseignez les autres contrats du foyer en mode expert.</p>
+
+      <h3>L'abattement annuel des huit ans</h3>
+      <p>Au-delà de huit ans, les produits imposables sont diminués d'un abattement de <strong>4 600 €</strong> pour une personne seule, <strong>9 200 €</strong> pour un couple marié ou pacsé soumis à imposition commune. Cet abattement est :</p>
+      <ul>
+        <li><strong>annuel</strong> — il se reconstitue chaque 1<sup>er</sup> janvier, et il est perdu s'il n'est pas consommé : il n'est pas reportable ;</li>
+        <li><strong>global au foyer</strong> — il s'apprécie sur la masse des produits de tous les contrats de plus de huit ans, et non contrat par contrat ;</li>
+        <li><strong>limité à l'impôt sur le revenu</strong> — les prélèvements sociaux restent dus sur la totalité des produits.</li>
+      </ul>
+      <p>Lorsque plusieurs taux coexistent, l'abattement s'impute en priorité sur les produits les plus lourdement taxés dans l'ordre retenu par l'administration : d'abord les produits des primes antérieures au 27 septembre 2017, puis ceux soumis à 7,5 %, puis ceux soumis à 12,8 %. L'outil applique cet ordre.</p>
+
+      <h3>PFU ou barème</h3>
+      <p>Le prélèvement forfaitaire unique est le régime de droit commun. L'option pour le <strong>barème progressif</strong> est globale — elle vaut pour l'ensemble des revenus et gains mobiliers du foyer de l'année, pas pour ce seul contrat —, expresse, et <strong>irrévocable</strong> une fois la déclaration déposée. En contrepartie, 6,8 points de CSG deviennent déductibles du revenu global de l'année suivante. Elle n'est arithmétiquement favorable qu'aux foyers dont le taux marginal est nul ou de 11 %.</p>
+
+      <h3>Le décalage de trésorerie</h3>
+      <p>Au moment du rachat, l'assureur opère un <strong>prélèvement forfaitaire obligatoire</strong> à la source, <strong>sans appliquer l'abattement</strong> : 12,8 % avant huit ans, 7,5 % au-delà. Ce prélèvement n'est pas libératoire — il constitue un acompte. La régularisation intervient l'année suivante, lors de la déclaration, sous forme de crédit d'impôt. Un contribuable dont le revenu fiscal de référence est inférieur à 25 000 € (50 000 € pour un couple) peut demander à en être dispensé, par une demande adressée à l'assureur avant le 30 novembre de l'année précédente.</p>
+      <p>L'outil raisonne en fiscalité définitive et n'affiche pas cet acompte. Sur la première année d'un plan de revenus, l'écart de trésorerie réel peut atteindre plusieurs centaines d'euros : à signaler au client.</p>
+    </div>
+  </div>
+
+  <!-- ─────────────── PRÉLÈVEMENTS SOCIAUX ─────────────── -->
+  <div class="card" id="doc-ps">
+    <div class="ch"><h2>Prélèvements sociaux</h2><span class="sub">17,2 % — CSS art. L. 136-7</span></div>
+    <div class="cb doc">
+      <p>Le taux global de 17,2 % se décompose en 9,2 % de CSG, 0,5 % de CRDS et 7,5 % de prélèvement de solidarité. Mais le <strong>moment</strong> où il est dû diffère radicalement selon le support, et c'est ce décalage qui justifie de renseigner la clé de répartition euro/UC.</p>
+
+      <table class="mini">
+        <tr><th>Fonds en euros</th><td>Prélèvement <strong>au fil de l'eau</strong>, chaque 31 décembre, à l'inscription des produits en compte. La poche euro capitalise donc nette de prélèvements sociaux, ce qui ampute le rendement composé.</td></tr>
+        <tr><th>Unités de compte</th><td>Prélèvement <strong>au seul rachat</strong>, sur la fraction de plus-value comprise dans la somme retirée. La poche UC capitalise brute, et bénéficie d'un report d'imposition.</td></tr>
+      </table>
+
+      <p>L'outil tient un compteur de la plus-value latente <strong>n'ayant pas encore supporté</strong> les prélèvements sociaux, et le réduit au prorata à chaque rachat. Sans ce suivi, les gains du fonds en euros seraient taxés deux fois : une première fois au 31 décembre, une seconde au rachat.</p>
+
+      <p class="warn-inline">Effet structurel à connaître : à performance brute identique, une poche en unités de compte capitalise mieux qu'une poche en euros du seul fait de ce report. Sur vingt ans, l'écart est significatif et ne tient pas au risque pris. Un contrat intégralement en fonds en euros paie ses prélèvements sociaux vingt fois plutôt qu'une.</p>
+
+      <p>En cas de moins-value constatée au dénouement, l'excédent de prélèvements sociaux acquittés au fil de l'eau sur le fonds en euros fait l'objet d'une <strong>restitution</strong> par l'assureur. L'outil arrête l'assiette à zéro mais ne reverse pas ce trop-perçu : la simulation est donc, sur ce point précis, légèrement pessimiste dans les scénarios défavorables.</p>
+    </div>
+  </div>
+
+  <!-- ─────────────── EXEMPLES ─────────────── -->
+  <div class="card" id="doc-exemples">
+    <div class="ch"><h2>Trois exemples pour vérifier la mécanique</h2></div>
+    <div class="cb doc">
+
+      <div class="exemple">
+        <div class="ex-t">Rachat sur un contrat jeune et chargé en frais</div>
+        <p>100 000 € versés avec 3 % de frais d'entrée, soit 97 000 € investis. Deux ans plus tard, le contrat vaut 102 000 €. Primes versées : 100 000 € — frais compris.</p>
+        <p>Rachat de 10 000 € : part de primes remboursée = 100 000 × 10 000 ÷ 102 000 = <strong>9 804 €</strong>. Produit imposable = 10 000 − 9 804 = <strong>196 €</strong>. Impôt : 196 × 12,8 % = 25 €, plus 17,2 % de prélèvements sociaux sur la fraction non encore taxée.</p>
+        <p class="ex-c">Les frais d'entrée ont rendu le rachat presque indolore : la plus-value fiscale n'est que de 2 000 € sur un contrat qui a pourtant gagné 5 000 € en valeur de marché.</p>
+      </div>
+
+      <div class="exemple">
+        <div class="ex-t">Franchissement du seuil des 150 000 €</div>
+        <p>300 000 € de primes versées après le 27/09/2017, contrat de plus de huit ans, personne seule. Rachat total alors que le contrat vaut 537 258 €, soit 237 258 € de produits.</p>
+        <p>Fraction au taux réduit : 150 000 ÷ 300 000 = 50 %. Après abattement de 4 600 € imputé en priorité sur cette fraction : 7,5 % × (118 629 − 4 600) + 12,8 % × 118 629 = <strong>23 736 €</strong> d'impôt sur le revenu, auxquels s'ajoutent 40 808 € de prélèvements sociaux.</p>
+        <p class="ex-c">Le taux moyen d'imposition sur les produits ressort à 27,2 %, contre 24,7 % si le seuil n'avait pas été franchi.</p>
+      </div>
+
+      <div class="exemple">
+        <div class="ex-t">Pourquoi un revenu « à concurrence des intérêts » décroît</div>
+        <p>Contrat de 698 000 €, allocation 50/50 à 2,6 % et 6 %, rachats plafonnés aux intérêts à partir de la seizième année, capital nominal maintenu.</p>
+        <p>Le revenu net servi passe de 24 000 € la première année de croisière à 22 124 € vingt ans plus tard — alors même que le capital n'a pas bougé d'un euro et que les rendements sont constants.</p>
+        <p class="ex-c">La cause n'est ni le rendement ni le taux d'impôt : c'est la part de primes du contrat qui se rembourse au fil des rachats. Mécaniquement, la fraction taxable de chaque rachat augmente. Un argument utile pour justifier de réexaminer périodiquement un plan de rachats programmés plutôt que de le laisser courir indéfiniment.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─────────────── LIMITES ─────────────── -->
+  <div class="card" id="doc-limites">
+    <div class="ch"><h2>Ce que l'outil ne modélise pas</h2><span class="sub">À lire avant de remettre une simulation à un client</span></div>
+    <div class="cb doc">
+      <ul class="limites">
+        <li><strong>La fiscalité du dénouement par décès</strong> — articles 990 I et 757 B du CGI. L'outil ne traite que la fiscalité des rachats du vivant de l'assuré.</li>
+        <li><strong>La sortie en rente viagère</strong> et sa fiscalité propre, fonction de l'âge du crédirentier à l'entrée en jouissance.</li>
+        <li><strong>Le décalage de trésorerie</strong> entre le prélèvement forfaitaire opéré à la source par l'assureur et la régularisation de l'année suivante, ainsi que la dispense sous condition de revenu fiscal de référence.</li>
+        <li><strong>La restitution de l'excédent de prélèvements sociaux</strong> en cas de moins-value au dénouement.</li>
+        <li><strong>L'appréciation du seuil des 150 000 € au 31 décembre</strong> de l'année précédente : l'outil l'apprécie en continu. L'écart ne se manifeste que sur l'année de franchissement.</li>
+        <li><strong>Le risque de séquence</strong> — les rendements sont supposés constants. Une contre-performance survenant l'année du passage en phase de rachat dégrade le résultat bien au-delà de ce que suggère une moyenne.</li>
+        <li><strong>Les contrats luxembourgeois</strong>, la situation des non-résidents, et les régimes propres aux contrats souscrits avant 1983 ou investis en actions (« DSK », « NSK »).</li>
+        <li><strong>L'impôt sur la fortune immobilière</strong> à raison de la fraction du contrat représentative d'actifs immobiliers.</li>
+      </ul>
+      <p class="rappel">Cette fiche est un support de travail interne. Elle ne dispense ni de la vérification des textes applicables à la date de l'opération, ni de l'examen des conditions générales du contrat considéré.</p>
+    </div>
+  </div>
+</div>
+
 </div>
 
 <footer>
   <div class="top">Simulation à caractère indicatif — usage professionnel exclusif · Paramètres fiscaux au 1<sup>er</sup> janvier 2026 · Ne constitue ni un conseil en investissement ni une consultation fiscale</div>
-  <div class="loca-credit">Ce simulateur a été établi par LOCA à destination du tout meilleur service d'ingénierie patrimoniale de France.</div>
 </footer>
 
 <script>
+
 /* ============================================================================
    SIMULATEUR ASSURANCE-VIE — moteur de calcul
-   Références : CGI art. 125-0 A, 200 A, 990 I — CSS art. L. 136-7
-   Paramètres au 1er janvier 2026
+   Références : CGI art. 125-0 A, 200 A — CSS art. L. 136-7
+   Paramètres fiscaux au 1er janvier 2026
+
+   Modèle temporel : pas mensuel, calendrier réel. Chaque mois est repéré par
+   un index absolu AM(année, mois) ; les arrêtés annuels (prélèvements sociaux
+   du fonds en euros, abattement, rééquilibrage) suivent donc l'année civile et
+   non l'anniversaire du contrat.
    ========================================================================= */
 
 const PS_RATE   = 0.172;   // prélèvements sociaux
@@ -811,32 +1096,62 @@ const AB_SEUL   = 4600;
 const AB_COUPLE = 9200;
 const SEUIL_150 = 150000;
 
+const MOIS_NOM = ['janvier','février','mars','avril','mai','juin','juillet',
+                  'août','septembre','octobre','novembre','décembre'];
+const MOIS_AB  = ['janv.','févr.','mars','avr.','mai','juin','juil.',
+                  'août','sept.','oct.','nov.','déc.'];
+
+const AM    = (y, m) => y * 12 + (m - 1);   // index absolu du mois
+const anOf  = i => Math.floor(i / 12);
+const moisOf= i => (i % 12) + 1;
+const libMois = i => MOIS_AB[moisOf(i) - 1] + ' ' + anOf(i);
+const libDuree = n => {
+  const a = Math.floor(n / 12), m = n % 12;
+  return (a ? a + ' an' + (a > 1 ? 's' : '') : '') + (a && m ? ' ' : '') + (m ? m + ' m' : '') || '0 m';
+};
+
 const nf0 = new Intl.NumberFormat('fr-FR',{maximumFractionDigits:0});
 const nf1 = new Intl.NumberFormat('fr-FR',{minimumFractionDigits:1,maximumFractionDigits:1});
 const nf2 = new Intl.NumberFormat('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2});
 const eur = v => nf0.format(Math.round(v||0))+' €';
 const pct = v => nf1.format((v||0)*100)+' %';
 const num = id => parseFloat(document.getElementById(id).value)||0;
+const int = id => parseInt(document.getElementById(id).value)||0;
 
 /* ----------------------------- état des toggles ------------------------- */
-const T = {mode:'simple',foyer:'seul',regime:'pfu',abatt:'oui',reb:'oui',euroNet:'net',ucNet:'brut',
+const T = {mode:'simple',foyer:'seul',regime:'pfu',abatt:'oui',reb:'non',
+           convFrais:'net',euroNet:'net',ucNet:'brut',
            euros:'cour',rachOn:'oui',rBase:'net',rPreserve:'cour',rTot:'non',
            oInc:'mens',oMode:'net',oPreserve:'cour'};
-let VPU = [];   // versements ponctuels [{an,montant}]
-let RPU = [];   // rachats ponctuels    [{an,montant,base}]
+let VPU = [];   // versements ponctuels [{an,mois,montant}]
+let RPU = [];   // rachats ponctuels    [{an,mois,montant,base}]
 
 /* ============================ LECTURE DES PARAMÈTRES ==================== */
 function readParams(){
-  /* En mode simplifié, le contrat est réputé souscrit au premier jour de la projection :
-     aucune antériorité, aucun encours préexistant, aucun autre contrat dans le foyer.
-     Les paramètres correspondants sont neutralisés plutôt que masqués, pour que les
-     deux modes reposent sur exactement le même moteur. */
+  /* En mode simplifié, le contrat est réputé souscrit à la date d'effet de la
+     projection : aucune antériorité, aucun encours préexistant, aucun autre
+     contrat dans le foyer, aucune hypothèse d'inflation. Les paramètres
+     correspondants sont neutralisés plutôt que masqués, pour que les deux
+     modes reposent sur exactement le même moteur. */
   const X = (T.mode === 'expert');
+  const A0 = AM(int('anneeDeb') || 2026, int('moisDeb') || 1);
+  const duree = Math.max(1, Math.min(60, Math.round(num('duree'))));
+  const conv = X ? null : T.convFrais;
+  /* Versements et rachats programmés ne peuvent pas sortir de la fenêtre de
+     projection : une échéance postérieure au terme n'aurait aucun sens et
+     serait silencieusement ignorée par la boucle. On borne donc les dates. */
+  const finProj = A0 + duree * 12 - 1;
+  const borne = (v, mini) => Math.min(finProj, Math.max(mini, v));
+  const vpA = borne(AM(int('vpAnneeDeb'), int('vpMoisDeb')), A0);
+  const vpB = borne(AM(int('vpAnneeFin'), int('vpMoisFin')), vpA);
+  const rA  = borne(AM(int('rAnneeDeb'),  int('rMoisDeb')),  A0);
+  const rB  = borne(AM(int('rAnneeFin'),  int('rMoisFin')),  rA);
+
   const p = {
     expert:X,
-    anneeDeb:num('anneeDeb')||2026,
-    duree:Math.max(1,Math.min(60,Math.round(num('duree')))),
-    anciennete:X ? Math.max(0,num('anciennete')) : 0,
+    A0:A0, M:duree*12, duree:duree,
+    // date du premier versement : origine de l'antériorité fiscale
+    Asousc: X ? AM(int('anneeSousc') || anOf(A0), int('moisSousc') || moisOf(A0)) : A0,
     foyer:T.foyer, regime:T.regime, tmi:parseFloat(document.getElementById('tmi').value)||0,
     abattOn:X ? T.abatt==='oui' : true,
     encoursInit:X?num('encoursInit'):0, primesInit:X?num('primesInit'):0,
@@ -846,22 +1161,23 @@ function readParams(){
 
     vInit:num('vInit'), fraisVers:num('fraisVers')/100,
     fraisVersProg:(X?num('fraisVersProg'):num('fraisVers'))/100,
-    vpMontant:num('vpMontant'), vpPer:parseInt(document.getElementById('vpPer').value),
-    vpDeb:Math.round(num('vpDeb')), vpFin:Math.round(num('vpFin')), vpIdx:num('vpIdx')/100,
-    vpu:VPU.slice(),
+    vpMontant:num('vpMontant'), vpPer:int('vpPer'),
+    vpA:vpA, vpB:vpB, vpIdx:num('vpIdx')/100,
+    vpu:VPU.map(v=>({idx:AM(v.an, v.mois), montant:v.montant})),
 
-    alloc:num('alloc')/100, reb:X ? T.reb==='oui' : true,
+    alloc:num('alloc')/100, reb:T.reb==='oui',
     rEuro:num('rEuro')/100, rUC:num('rUC')/100,
     fgEuro:num('fgEuro')/100, fgUC:num('fgUC')/100,
-    euroNet:X?T.euroNet:'net', ucNet:X?T.ucNet:'brut',
-    inflation:num('inflation')/100,
+    euroNet:X?T.euroNet:conv, ucNet:X?T.ucNet:conv,
+    inflation:X?num('inflation')/100:0,
 
     rachOn:T.rachOn==='oui', rMontant:num('rMontant'), rBase:T.rBase,
-    rPreserve:T.rPreserve,
-    rPer:parseInt(document.getElementById('rPer').value),
-    rDeb:Math.round(num('rDeb')), rFin:Math.round(num('rFin')),
+    rPreserve:X?T.rPreserve:'cour',
+    rPer:int('rPer'),
+    rA:rA, rB:rB,
     rIdx:(T.rBase==='interets'?0:num('rIdx')/100),
-    rTot:T.rTot==='oui', rpu:RPU.slice()
+    rTot:T.rTot==='oui',
+    rpu:RPU.map(r=>({idx:AM(r.an, r.mois), montant:r.montant, base:r.base}))
   };
   p.abattPlein = (p.foyer==='couple'?AB_COUPLE:AB_SEUL);
   return p;
@@ -872,12 +1188,12 @@ function readParams(){
    produit du rachat = rachat − (primes nettes × rachat ÷ valeur de rachat)
    Assiette PS   : produit du rachat diminué de ce qui a déjà supporté les PS
                    au fil de l'eau sur le compartiment euros (CSS art. L. 136-7) */
-const _FS = {R:0,gain:0,psAss:0,ps:0,ir:0,ab:0,net:0,b75:0,b128:0,bPre:0,tauxMoyen:0};
+const _FS = {R:0,gain:0,psAss:0,ps:0,ir:0,ab:0,net:0,b75:0,b128:0,bPre:0};
 function fiscaliteRachat(R, S, p, anc, abattDispo){
   const V = S.Veu + S.Vuc;
   const out = _FS;
   out.R=R; out.gain=0; out.psAss=0; out.ps=0; out.ir=0; out.ab=0; out.net=R;
-  out.b75=0; out.b128=0; out.bPre=0; out.tauxMoyen=0;
+  out.b75=0; out.b128=0; out.bPre=0;
   if (V <= 0 || R <= 0) { out.R = 0; out.net = 0; return out; }
   const ratio = Math.min(1, R / V);
   const G = V - S.P;                        // plus ou moins-value latente
@@ -921,7 +1237,6 @@ function fiscaliteRachat(R, S, p, anc, abattDispo){
     out.ab  = ab; out.b75 = b75; out.b128 = b128; out.bPre = bPre;
   }
   out.net = R - out.ir - out.ps;
-  out.tauxMoyen = gain > 0 ? (out.ir + out.ps) / gain : 0;
   return out;
 }
 
@@ -929,9 +1244,7 @@ function fiscaliteRachat(R, S, p, anc, abattDispo){
 function brutPourNet(cible, S, p, anc, abattDispo){
   const V = S.Veu + S.Vuc;
   if (V <= 0 || cible <= 0) return 0;
-  if (fiscaliteRachat(V, S, p, anc, abattDispo).net <= cible) return V;   // contrat insuffisant
-  // encadrement : le net est toujours inférieur au brut, et la charge fiscale
-  // ne peut excéder ~30 % du seul produit — l'intervalle utile est donc étroit
+  if (fiscaliteRachat(V, S, p, anc, abattDispo).net <= cible) return V;
   let lo = cible, hi = Math.min(V, cible * 1.55 + 500);
   if (fiscaliteRachat(hi, S, p, anc, abattDispo).net < cible) hi = V;
   for (let i = 0; i < 18; i++){
@@ -947,8 +1260,7 @@ function simulate(p, ov, sansTri){
   const vInit     = ov.vInit     !== undefined ? ov.vInit     : p.vInit;
   const vpMontant = ov.vpMontant !== undefined ? ov.vpMontant : p.vpMontant;
 
-  const M = p.duree * 12;
-  const a = p.alloc;
+  const M = p.M, a = p.alloc;
 
   // taux mensuels (conversion actuarielle)
   const mEuG  = Math.pow(1 + p.rEuro, 1/12) - 1;
@@ -974,12 +1286,12 @@ function simulate(p, ov, sansTri){
   const rows = [];
   let accEuro = 0, abattDispo = 0;
   let vpCur = vpMontant, rCur = p.rMontant;
-  let flows = [];          // flux mensuels pour le TRI
+  let flows = [];
   let epuise = false, moisEpuise = 0, manque = 0;
   let refCap = null;          // capital de référence en mode « intérêts générés »
-  let yr = null;
+  let yr = null, idxCur = 0;
 
-  const newRow = (i) => ({an:i, annee:p.anneeDeb+i-1, anc:p.anciennete+i,
+  const newRow = (annee) => ({annee:annee, ancMois:0, r8:false, nbMois:0,
     vers:0, fraisE:0, prodEu:0, psFil:0, perfUc:0, fraisG:0,
     rachB:0, base:0, abatt:0, ir:0, psR:0, rachN:0, V:0, Veu:0, Vuc:0, P:0});
 
@@ -988,7 +1300,8 @@ function simulate(p, ov, sansTri){
     const fr = brut * tauxFrais, inv = brut - fr;
     S.P += brut; S.Ppost += brut; S.psLat -= fr;
     S.Veu += inv * a; S.Vuc += inv * (1 - a);
-    if (refCap !== null) refCap += inv;   // un versement relève le capital à préserver
+    // un versement relève le capital à préserver du montant brut versé
+    if (refCap !== null) refCap += brut;
     yr.vers += brut; yr.fraisE += fr;
     flows.push({m:mCur, v:-brut});
   };
@@ -999,7 +1312,7 @@ function simulate(p, ov, sansTri){
       if (base === 'net'){ manque += montant; epuise = true; if(!moisEpuise) moisEpuise = mCur; }
       return;
     }
-    const anc = p.anciennete + mCur/12;
+    const anc = (idxCur - p.Asousc) / 12;
     let R;
     if (base === 'net')           R = brutPourNet(montant, S, p, anc, abattDispo);
     else if (base === 'interets') R = Math.max(0, Math.min(V - (refCap === null ? V : refCap), V));
@@ -1028,22 +1341,32 @@ function simulate(p, ov, sansTri){
   let mCur = 0;
   for (let m = 1; m <= M; m++){
     mCur = m;
-    const y  = Math.ceil(m / 12);
-    const mm = ((m - 1) % 12) + 1;
-    if (mm === 1){
-      yr = newRow(y); rows.push(yr);
+    const idx = p.A0 + m - 1;
+    idxCur = idx;
+    const annee = anOf(idx), mois = moisOf(idx);
+    const premier = (mois === 1) || (m === 1);
+    const dernier = (mois === 12) || (m === M);
+
+    if (premier){
+      yr = newRow(annee); rows.push(yr);
       abattDispo = Math.max(0, p.abattPlein - p.abattUtil);
-      if (y > 1){ vpCur *= (1 + p.vpIdx); rCur *= (1 + p.rIdx); }
-      // entrée en phase de retrait « intérêts générés » : on fige le capital de référence
-      if (p.rachOn && p.rBase === 'interets' && y === p.rDeb && refCap === null)
-        refCap = S.Veu + S.Vuc;
+      if (m > 1){ vpCur *= (1 + p.vpIdx); rCur *= (1 + p.rIdx); }
     }
+    yr.nbMois++;
+    yr.ancMois = idx - p.Asousc + 1;
+    if (idx - p.Asousc >= 96) yr.r8 = true;
+
+    // entrée en phase de retrait « intérêts générés » : on fige le capital de
+    // référence au plus élevé de la valeur du contrat et des primes brutes
+    // versées non encore remboursées
+    if (p.rachOn && p.rBase === 'interets' && refCap === null && idx >= p.rA && idx <= p.rB)
+      refCap = Math.max(S.Veu + S.Vuc, S.P);
 
     /* --- 1. versements (début de mois) --- */
     if (m === 1) pousser(vInit, p.fraisVers);
-    if (vpCur > 0 && y >= p.vpDeb && y <= p.vpFin && (mm - 1) % p.vpPer === 0)
+    if (vpCur > 0 && idx >= p.vpA && idx <= p.vpB && (idx - p.vpA) % p.vpPer === 0)
       pousser(vpCur, p.fraisVersProg);
-    if (mm === 1) p.vpu.forEach(v => { if (v.an === y) pousser(v.montant, p.fraisVers); });
+    p.vpu.forEach(v => { if (v.idx === idx) pousser(v.montant, p.fraisVers); });
 
     /* --- 2. capitalisation --- */
     let iEu = S.Veu * mEuG;
@@ -1059,16 +1382,15 @@ function simulate(p, ov, sansTri){
     yr.perfUc += netUc; yr.fraisG += fUc;
 
     /* --- 3. rachats (fin de mois) --- */
-    // préservation du capital en euros constants : le seuil se revalorise au fil des mois
     if (refCap !== null && p.rPreserve === 'const') refCap *= mInf;
-    if (mm === 1) p.rpu.forEach(r => { if (r.an === y) retirer(r.montant, r.base); });
+    p.rpu.forEach(r => { if (r.idx === idx) retirer(r.montant, r.base); });
     if (p.rachOn && (p.rBase === 'interets' || rCur > 0)
-        && y >= p.rDeb && y <= p.rFin && (mm - 1) % p.rPer === 0)
+        && idx >= p.rA && idx <= p.rB && (idx - p.rA) % p.rPer === 0)
       retirer(rCur, p.rBase);
     if (p.rTot && m === M) retirer(S.Veu + S.Vuc, 'brut');
 
-    /* --- 4. arrêté annuel : PS au fil de l'eau puis rééquilibrage --- */
-    if (mm === 12 || m === M){
+    /* --- 4. arrêté au 31 décembre : PS au fil de l'eau puis rééquilibrage --- */
+    if (dernier){
       if (accEuro > 0){
         const psf = accEuro * PS_RATE;
         S.Veu -= psf; S.psLat -= accEuro; yr.psFil += psf;
@@ -1080,7 +1402,7 @@ function simulate(p, ov, sansTri){
   }
 
   /* ------- liquidation théorique du solde pour le TRI net ------- */
-  const ancFin = p.anciennete + p.duree;
+  const ancFin = (p.A0 + M - 1 - p.Asousc) / 12;
   const liq = fiscaliteRachat(S.Veu + S.Vuc, S, p, ancFin, Math.max(0, p.abattPlein - p.abattUtil));
 
   const tot = rows.reduce((t,r)=>{
@@ -1093,23 +1415,21 @@ function simulate(p, ov, sansTri){
   tot.liqNette = liq.net; tot.liqIR = liq.ir; tot.liqPS = liq.ps;
   tot.refCap = refCap;
   tot.epuise = epuise; tot.manque = manque;
-  tot.anEpuise = moisEpuise ? Math.ceil(moisEpuise/12) : 0;
-  // épuisement significatif : plus de 0,5 % du revenu net visé non servi
+  tot.moisEpuise = moisEpuise ? p.A0 + moisEpuise - 1 : 0;
   tot.rupture = manque > Math.max(200, 0.005 * (tot.rachN + manque));
 
-  // TRI net : versements négatifs, rachats nets positifs, solde net au terme
   if (sansTri) { tot.tri = null; }
   else {
     const fl = flows.slice();
     if (!p.rTot && tot.V > 1) fl.push({m:M, v:liq.net});
-    tot.tri = tauxInterne(fl, M);
+    tot.tri = tauxInterne(fl);
   }
 
   return {rows, tot, S};
 }
 
 /* --------------------------- taux de rendement interne ------------------ */
-function tauxInterne(flows, M){
+function tauxInterne(flows){
   if (!flows.length) return null;
   const van = r => flows.reduce((s,f)=> s + f.v / Math.pow(1+r, f.m/12), 0);
   let lo = -0.95, hi = 1.5;
@@ -1121,25 +1441,42 @@ function tauxInterne(flows, M){
   return (lo + hi) / 2;
 }
 
-/* Année de référence pour le calibrage d'un revenu servi par les seuls intérêts */
+/* Année civile de référence pour calibrer un revenu servi par les seuls
+   intérêts : la première année entièrement couverte par la phase de rachat.
+   La première année de retrait est en effet majorée par un artefact de
+   calendrier — le prélèvement social annuel sur le fonds en euros n'ampute la
+   valeur du contrat qu'au 31 décembre. */
 function anneeCalage(p){
-  return Math.min(p.rFin, p.duree, p.rDeb + (p.rFin > p.rDeb ? 1 : 0));
+  const fin = Math.min(p.rB, p.A0 + p.M - 1);
+  // on écarte l'année qui contient le premier rachat : elle est majorée tant que
+  // le prélèvement social du fonds en euros n'a pas été opéré au 31 décembre
+  for (let y = anOf(p.rA) + 1; y <= anOf(fin); y++){
+    if (AM(y,1) >= p.rA && AM(y,12) <= fin && AM(y,1) >= p.A0) return y;
+  }
+  return anOf(p.rA);
 }
+
+/* Dernière année civile entièrement couverte par la phase de rachat */
+function anneeFinPleine(p){
+  const fin = Math.min(p.rB, p.A0 + p.M - 1);
+  for (let y = anOf(fin); y > anOf(p.rA); y--){
+    if (AM(y,1) >= p.rA && AM(y,12) <= fin && AM(y,1) >= p.A0) return y;
+  }
+  return anOf(fin);
+}
+const ligneAnnee = (r, y) => r.rows[y - r.rows[0].annee];
 
 /* --------------------------- solveur de l'objectif ---------------------- */
 function resoudre(p, cle, cible, mode){
+  const yCal = anneeCalage(p);
   const test = x => {
     const ov = {}; ov[cle] = x;
     const r = simulate(p, ov, true);
     if (mode === 'interets'){
-      /* La première année de retrait est majorée par un artefact de calendrier : le
-         prélèvement social annuel sur le fonds en euros n'ampute la valeur du contrat
-         qu'au 31 décembre. On calibre donc sur la première année de régime de croisière. */
-      const l = r.rows[anneeCalage(p) - 1];
+      const l = ligneAnnee(r, yCal);
       return (l ? l.rachN : 0) - cible;
     }
     const t = r.tot;
-    // un contrat qui s'épuise ne satisfait pas l'objectif, même si sa valeur terminale est nulle
     if (t.manque > 0.5) return -1e9 - t.manque;
     return t.V - cible;
   };
@@ -1153,23 +1490,38 @@ function resoudre(p, cle, cible, mode){
   }
   return (lo + hi) / 2;
 }
+
 </script>
 
 <script>
+
 /* ============================================================================
    INTERFACE
    ========================================================================= */
 let chartMain = null, chartObj = null, LAST = null, LASTP = null;
 
+/* ------------------------- sélecteurs de mois --------------------------- */
+function remplirMois(){
+  const opts = MOIS_NOM.map((n,i)=>`<option value="${i+1}">${n}</option>`).join('');
+  document.querySelectorAll('select.mois').forEach(s=>{ s.innerHTML = opts; s.value = s.dataset.def || '1'; });
+}
+
 /* --------------------------- lignes dynamiques -------------------------- */
+function champDate(t, i, an, mois){
+  return `<div class="dt">
+      <select class="mois" data-k="mois" data-i="${i}" data-t="${t}">${
+        MOIS_NOM.map((n,k)=>`<option value="${k+1}"${k+1===mois?' selected':''}>${n}</option>`).join('')}</select>
+      <input type="number" min="1990" max="2100" step="1" value="${an}" data-k="an" data-i="${i}" data-t="${t}"></div>`;
+}
+
 function renderRows(){
   const vl = document.getElementById('vpuList');
   vl.innerHTML = VPU.length ? '' : '<div class="empty">Aucun versement ponctuel.</div>';
   VPU.forEach((v,i)=>{
     const d = document.createElement('div'); d.className='row r3';
-    d.innerHTML = `<div class="rl">Année n°</div>
-      <div style="display:grid;grid-template-columns:90px 1fr;gap:8px">
-        <input type="number" min="1" max="60" step="1" value="${v.an}" data-k="an" data-i="${i}" data-t="v">
+    d.innerHTML = `<div class="rl">Date</div>
+      <div class="rowgrid">
+        ${champDate('v', i, v.an, v.mois)}
         <div class="sf nolab"><input type="number" min="0" step="1000" value="${v.montant}" data-k="montant" data-i="${i}" data-t="v"><span class="u">€</span></div>
       </div>
       <button class="xbtn" data-del="v" data-i="${i}" title="Supprimer">×</button>`;
@@ -1180,9 +1532,9 @@ function renderRows(){
   rl.innerHTML = RPU.length ? '' : '<div class="empty">Aucun rachat ponctuel.</div>';
   RPU.forEach((r,i)=>{
     const d = document.createElement('div'); d.className='row';
-    d.innerHTML = `<div class="rl">Année n°</div>
-      <div style="display:grid;grid-template-columns:90px 1fr;gap:8px">
-        <input type="number" min="1" max="60" step="1" value="${r.an}" data-k="an" data-i="${i}" data-t="r">
+    d.innerHTML = `<div class="rl">Date</div>
+      <div class="rowgrid">
+        ${champDate('r', i, r.an, r.mois)}
         <div class="sf nolab"><input type="number" min="0" step="1000" value="${r.montant}" data-k="montant" data-i="${i}" data-t="r"><span class="u">€</span></div>
       </div>
       <select data-k="base" data-i="${i}" data-t="r">
@@ -1194,18 +1546,78 @@ function renderRows(){
   });
 }
 
+/* Place une info-bulle sous son icône, décalée juste ce qu'il faut pour
+   rester dans le cadre de la carte. Sans cela, une icône proche du bord droit
+   ferait déborder la bulle hors de la page. */
+function placerBulle(ic){
+  const tip = ic.querySelector('.tip');
+  if (!tip) return;
+  const boite = ic.closest('.cb') || ic.closest('.card');
+  if (!boite) return;
+  const marge = 14;
+  const b = boite.getBoundingClientRect();
+  // la largeur se mesure sur la carte, pas sur le champ qui contient l'icône
+  tip.style.maxWidth = Math.max(220, Math.min(340, b.width - 2*marge)) + 'px';
+  tip.style.left = '0px';
+  const r = ic.getBoundingClientRect(), l = tip.offsetWidth;
+  // le bloc conteneur de la bulle varie (.sf, .cb…) : on raisonne en
+  // coordonnées écran, puis on convertit dans le repère de ce conteneur
+  const ref = (tip.offsetParent || boite).getBoundingClientRect();
+  let x = r.left - 6;                             // aligné sur l'icône
+  x = Math.min(x, b.right - l - marge);           // pas au-delà du bord droit
+  x = Math.max(x, b.left + marge);                // ni du bord gauche
+  tip.style.left = (x - ref.left) + 'px';
+}
+
+const CHAMPS_CAL = ['vpMoisDeb','vpAnneeDeb','vpMoisFin','vpAnneeFin',
+                    'rMoisDeb','rAnneeDeb','rMoisFin','rAnneeFin'];
+/* Ramène les bornes de calendrier à l'intérieur de la projection, lorsque
+   l'utilisateur vient de saisir l'une de ces dates. On ne le fait pas quand il
+   modifie la durée ou la date d'effet : ce serait effacer un calendrier qu'il
+   avait renseigné, et qui redeviendra valide s'il rallonge la projection. Dans
+   ce cas le moteur borne silencieusement et une alerte le signale. */
+function bornerCalendrier(){
+  const A0  = AM(int('anneeDeb') || 2026, int('moisDeb') || 1);
+  const fin = A0 + Math.max(1, Math.min(60, Math.round(num('duree')))) * 12 - 1;
+  const cale = (idMois, idAnnee, mini) => {
+    const v = Math.min(fin, Math.max(mini, AM(int(idAnnee), int(idMois))));
+    document.getElementById(idMois).value  = moisOf(v);
+    document.getElementById(idAnnee).value = anOf(v);
+    return v;
+  };
+  cale('vpMoisFin','vpAnneeFin', cale('vpMoisDeb','vpAnneeDeb', A0));
+  cale('rMoisFin','rAnneeFin',   cale('rMoisDeb','rAnneeDeb',   A0));
+}
+
 /* --------------------- synchronisation de l'interface ------------------- */
 function syncUI(){
   const exp = (T.mode === 'expert');
   document.getElementById('modeTxt').innerHTML = exp
-    ? '<b>Mode expert.</b> Reprise d’un contrat déjà ouvert — antériorité fiscale, encours et primes déjà versées, primes antérieures au 27/09/2017 — autres contrats du foyer pour le seuil des 150 000 € et l’abattement, et conventions de frais support par support.'
-    : '<b>Mode simplifié.</b> Le contrat est réputé souscrit le premier jour de la projection : ni antériorité, ni encours préexistant, ni autre contrat dans le foyer. Le moteur de calcul et la fiscalité sont rigoureusement les mêmes qu’en mode expert.';
+    ? '<b>Mode expert.</b> Reprise d’un contrat déjà ouvert — antériorité fiscale, encours et primes déjà versées, primes antérieures au 27/09/2017 — autres contrats du foyer pour le seuil des 150 000 € et l’abattement, conventions de frais support par support, inflation et dérive d’allocation.'
+    : '<b>Mode simplifié.</b> Le contrat est réputé souscrit à la date d’effet de la projection : ni antériorité, ni encours préexistant, ni autre contrat dans le foyer, ni hypothèse d’inflation. Le moteur de calcul et la fiscalité sont rigoureusement les mêmes qu’en mode expert.';
+
+  // frais de gestion : masqués en mode simplifié lorsque les rendements sont nets
+  const fgOff = (!exp && T.convFrais === 'net');
+  document.getElementById('wrapFgEuro').style.display = (exp || !fgOff) ? '' : 'none';
+  document.getElementById('wrapFgUC').style.display   = (exp || !fgOff) ? '' : 'none';
+  // en mode simplifié, le fonds en euros n'a pas de champ de frais propre quand
+  // la convention est « brut » : un seul taux pour les deux poches n'aurait pas de sens,
+  // on garde donc les deux champs visibles dès que la convention est « brut ».
+
+  document.getElementById('hintAlloc').textContent = (T.reb === 'oui')
+    ? 'La clé est rétablie chaque 31 décembre : la répartition affichée vaut pour toute la projection.'
+    : 'Chaque poche capitalise pour son compte : la répartition évolue au fil des performances.';
+
+  // sans montant programmé, le calendrier et la périodicité n'ont pas d'objet
+  const vpOff = !(num('vpMontant') > 0);
+  ['vpPer','vpMoisDeb','vpAnneeDeb','vpMoisFin','vpAnneeFin','vpIdx','fraisVersProg']
+    .forEach(id => { const e = document.getElementById(id); if (e) e.disabled = vpOff; });
 
   const inte = (T.rBase === 'interets');
   const off  = (T.rachOn !== 'oui');
   document.getElementById('rMontant').disabled = inte || off;
   document.getElementById('rIdx').disabled     = inte || off;
-  ['rPer','rDeb','rFin'].forEach(id => document.getElementById(id).disabled = off);
+  ['rPer','rMoisDeb','rAnneeDeb','rMoisFin','rAnneeFin'].forEach(id => document.getElementById(id).disabled = off);
   document.getElementById('rowPreserve').style.display = (inte && !off) ? 'grid' : 'none';
 }
 
@@ -1215,14 +1627,16 @@ function renderAll(){
   const p = readParams();
   const res = simulate(p);
   LAST = res; LASTP = p;
-  const def = y => T.euros==='const' ? Math.pow(1+p.inflation, -y) : 1;
+  const y0 = res.rows[0].annee;
+  const def = r => T.euros==='const' ? Math.pow(1+p.inflation, -(r.annee - y0 + 1)) : 1;
+  const defT = T.euros==='const' ? Math.pow(1+p.inflation, -p.duree) : 1;
 
   /* ---- indicateurs ---- */
   const t = res.tot;
   const fuite = t.rachB>0 ? (t.rachB - t.rachN)/t.rachB : 0;
   const kpis = [
-    {c:'a', k:'Valeur du contrat au terme', v:eur(t.V*def(p.duree)),
-     s:`dont ${eur(t.Veu*def(p.duree))} en euros · ${eur(t.Vuc*def(p.duree))} en UC`},
+    {c:'a', k:'Valeur du contrat au terme', v:eur(t.V*defT),
+     s:`dont ${eur(t.Veu*defT)} en euros · ${eur(t.Vuc*defT)} en UC`},
     {c:'',  k:'Total versé', v:eur(t.vers),
      s:`dont ${eur(t.fraisE)} de frais sur versement`},
     {c:'',  k:'Rachats bruts cumulés', v:eur(t.rachB),
@@ -1239,21 +1653,33 @@ function renderAll(){
 
   /* ---- alertes ---- */
   const al = [];
+  const projFin = p.A0 + p.M - 1;
   if (t.rupture) al.push({c:'warn', h:'Le contrat s’épuise avant le terme des rachats',
-    t:`La valeur de rachat devient insuffisante à partir de l’année n°${t.anEpuise} (${p.anneeDeb+t.anEpuise-1}). Les rachats affichés ensuite sont tronqués : réduisez le montant, décalez la date de départ ou augmentez l’effort d’épargne.`});
-  if (p.rachOn && p.rDeb + p.anciennete <= 8) al.push({c:'', h:'Rachats engagés avant huit ans',
-    t:`Les premiers rachats interviennent alors que le contrat a ${nf1.format(p.anciennete+p.rDeb)} ans d’ancienneté. Avant huit ans, le taux d’impôt sur le revenu est de 12,8 % et l’abattement annuel ne s’applique pas. Décaler le premier rachat au-delà du huitième anniversaire est presque toujours le premier levier à actionner.`});
+    t:`La valeur de rachat devient insuffisante à partir de ${libMois(t.moisEpuise)}. Les rachats affichés ensuite sont tronqués : réduisez le montant, décalez la date de départ ou augmentez l’effort d’épargne.`});
+  const rBsaisi = AM(int('rAnneeFin'), int('rMoisFin'));
+  const rAsaisi = AM(int('rAnneeDeb'), int('rMoisDeb'));
+  if (p.rachOn && (rBsaisi > projFin || rAsaisi > projFin)) al.push({c:'warn',
+    h:'Le calendrier de rachat déborde de la projection',
+    t:`Les rachats sont renseignés jusqu’en ${libMois(rBsaisi)}, alors que la projection s’arrête en ${libMois(projFin)}. Le calcul est arrêté au terme — les échéances postérieures ne sont pas simulées. Allongez la durée de projection, ou avancez la fin des rachats pour faire disparaître cet avertissement.`});
+  const hors = [].concat(
+    p.vpu.filter(v=>v.idx < p.A0 || v.idx > projFin).map(v=>'versement de '+eur(v.montant)+' en '+libMois(v.idx)),
+    p.rpu.filter(r=>r.idx < p.A0 || r.idx > projFin).map(r=>'rachat de '+eur(r.montant)+' en '+libMois(r.idx)));
+  if (hors.length) al.push({c:'warn', h:'Opération ponctuelle hors de la fenêtre de projection',
+    t:`${hors.join(', ')} — ${hors.length>1?'ces dates sont situées':'cette date est située'} en dehors de la période ${libMois(p.A0)} – ${libMois(projFin)} et ${hors.length>1?'ne sont pas prises':'n’est pas prise'} en compte. Corrigez la date ou allongez la projection.`});
+  if (p.rachOn && p.rA < p.Asousc + 96 && p.rA <= projFin) al.push({c:'', h:'Rachats engagés avant huit ans',
+    t:`Le premier rachat intervient en ${libMois(p.rA)}, alors que le contrat n’atteindra huit ans qu’en ${libMois(p.Asousc + 96)}. Avant cette date, le taux d’impôt sur le revenu est de 12,8 % et l’abattement annuel ne s’applique pas. Décaler le premier rachat est presque toujours le premier levier à actionner.`});
   const primesTot = p.primesInit + t.vers + p.autresPost + p.autresPre;
   if (primesTot > SEUIL_150) al.push({c:'', h:'Seuil des 150 000 € de primes franchi',
     t:`Les primes nettes cumulées atteignent ${eur(primesTot)}, tous contrats du même assuré confondus. Au-delà de huit ans, la fraction de produits correspondant aux primes excédant 150 000 € est imposée à 12,8 % et non à 7,5 %. Le seuil s’apprécie au 31 décembre de l’année précédant le rachat et il n’est pas doublé pour un couple.`});
   if (t.vers>0 && t.fraisE/Math.max(t.vers,1) > 0.03) al.push({c:'', h:'Poids des frais sur versement',
     t:`${eur(t.fraisE)} de frais d’entrée, soit ${pct(t.fraisE/t.vers)} des sommes versées. Ces frais réduisent le capital investi sans réduire l’assiette fiscale : ils créent une moins-value fiscale que la capitalisation devra d’abord effacer.`});
-  if (p.rachOn && p.rBase === 'interets' && p.rPreserve === 'cour' && p.rFin > p.rDeb){
-    const l1 = res.rows[p.rDeb-1], lN = res.rows[Math.min(p.rFin,p.duree)-1];
-    if (l1 && lN && l1.rachN > 0){
-      const reel = lN.rachN / Math.pow(1+p.inflation, (Math.min(p.rFin,p.duree)-p.rDeb));
+  if (p.rachOn && p.rBase === 'interets' && p.inflation > 0 && p.rPreserve === 'cour'){
+    const yA = anneeCalage(p), lA = ligneAnnee(res, yA);
+    const yZ = anneeFinPleine(p), lZ = ligneAnnee(res, yZ);
+    if (lA && lZ && lA.rachN > 0 && yZ > yA){
+      const reel = lZ.rachN / Math.pow(1+p.inflation, yZ - yA);
       al.push({c:'', h:'Capital préservé en nominal, revenu érodé en réel',
-        t:`Le revenu net passe de ${eur(l1.rachN)} la première année à ${eur(lN.rachN)} la dernière, soit ${eur(reel)} en euros de ${p.anneeDeb+p.rDeb-1} — une perte de pouvoir d’achat de ${pct(1-reel/l1.rachN)}. Préserver le capital en euros constants corrige ce biais, au prix d’un revenu initial plus faible.`});
+        t:`Le revenu net passe de ${eur(lA.rachN)} en ${yA} à ${eur(lZ.rachN)} en ${yZ}, soit ${eur(reel)} en euros de ${yA} — une perte de pouvoir d’achat de ${pct(1-reel/lA.rachN)}. Préserver le capital en euros constants corrige ce biais, au prix d’un revenu initial plus faible.`});
     }
   }
   if (p.alloc >= 0.99) al.push({c:'ok', h:'Contrat intégralement en fonds en euros',
@@ -1262,24 +1688,23 @@ function renderAll(){
     `<div class="note ${a.c}" style="margin-bottom:12px"><strong>${a.h}.</strong> ${a.t}</div>`).join('');
 
   /* ---- graphique ---- */
-  const lab = res.rows.map(r=>r.annee);
   let cum = 0;
-  const cumV = res.rows.map(r=>{ cum += r.vers; return cum*def(r.an); });
+  const cumV = res.rows.map(r=>{ cum += r.vers; return cum*def(r); });
   const ds = {
-    labels: lab,
+    labels: res.rows.map(r=>r.annee),
     datasets: [
-      {type:'line', label:'Fonds en euros', data:res.rows.map(r=>r.Veu*def(r.an)),
+      {type:'line', label:'Fonds en euros', data:res.rows.map(r=>r.Veu*def(r)),
        borderColor:'#1F3864', backgroundColor:'rgba(31,56,100,.80)', fill:'origin',
        pointRadius:0, borderWidth:1.5, tension:.25, order:4, yAxisID:'y'},
-      {type:'line', label:'Valeur totale', data:res.rows.map(r=>r.V*def(r.an)),
+      {type:'line', label:'Valeur totale', data:res.rows.map(r=>r.V*def(r)),
        borderColor:'#C9A84C', backgroundColor:'rgba(201,168,76,.72)', fill:'-1',
        pointRadius:0, borderWidth:1.5, tension:.25, order:3, yAxisID:'y'},
       {type:'line', label:'Versements cumulés', data:cumV,
        borderColor:'#8A93A8', borderDash:[5,4], fill:false, pointRadius:0,
        borderWidth:2, tension:0, order:2, yAxisID:'y'},
-      {type:'bar', label:'Rachats nets', data:res.rows.map(r=>r.rachN*def(r.an)),
+      {type:'bar', label:'Rachats nets', data:res.rows.map(r=>r.rachN*def(r)),
        backgroundColor:'rgba(30,123,76,.85)', order:1, yAxisID:'y1', barPercentage:.55, categoryPercentage:.8},
-      {type:'bar', label:'Fiscalité', data:res.rows.map(r=>(r.ir+r.psR+r.psFil)*def(r.an)),
+      {type:'bar', label:'Fiscalité', data:res.rows.map(r=>(r.ir+r.psR+r.psFil)*def(r)),
        backgroundColor:'rgba(180,69,60,.85)', order:1, yAxisID:'y1', barPercentage:.55, categoryPercentage:.8}
     ]
   };
@@ -1307,18 +1732,18 @@ function renderAll(){
   });
   document.getElementById('chartSub').textContent =
     (T.euros==='const' ? 'Montants en euros constants' : 'Montants en euros courants')
-    + ` · ${p.anneeDeb} – ${p.anneeDeb+p.duree-1}`;
+    + ` · ${libMois(p.A0)} – ${libMois(projFin)}`;
 
   /* ---- tableau ---- */
-  const cols = ['n°','Année','Anc.','Versements','Frais entrée','Produits fonds €','PS fil de l’eau',
+  const cols = ['Année','Anc. au 31/12','Versements','Frais entrée','Produits fonds €','PS fil de l’eau',
     'Perf. UC','Frais de gestion','Rachat brut','Assiette IR','Abattement','Impôt sur le revenu',
     'PS sur rachat','Rachat net','Primes nettes','Valeur au 31/12'];
-  let h = '<thead><tr>' + cols.map((c,i)=>`<th${i>=9&&i<=14?' class="grp"':''}>${c}</th>`).join('') + '</tr></thead><tbody>';
+  let h = '<thead><tr>' + cols.map((c,i)=>`<th${i>=8&&i<=13?' class="grp"':''}>${c}</th>`).join('') + '</tr></thead><tbody>';
   res.rows.forEach(r=>{
-    const d = def(r.an);
-    const huit = r.anc >= 8;
-    h += `<tr class="${huit?'r8':''}">
-      <td>${r.an}</td><td>${r.annee}</td><td>${nf0.format(r.anc)}${huit?'<span class="badge">8 ans</span>':''}</td>
+    const d = def(r);
+    h += `<tr class="${r.r8?'r8':''}">
+      <td>${r.annee}${r.nbMois<12?`<span class="badge part">${r.nbMois} m</span>`:''}</td>
+      <td>${libDuree(r.ancMois)}${r.r8?'<span class="badge">8 ans</span>':''}</td>
       <td>${r.vers? eur(r.vers*d):'—'}</td>
       <td>${r.fraisE? '−'+eur(r.fraisE*d):'—'}</td>
       <td class="pos">${eur(r.prodEu*d)}</td>
@@ -1334,43 +1759,36 @@ function renderAll(){
       <td>${eur(r.P*d)}</td>
       <td class="b">${eur(r.V*d)}</td></tr>`;
   });
-  h += '</tbody><tfoot><tr><td colspan="3">Cumuls</td>'+
-    `<td>${eur(t.vers)}</td><td>−${eur(t.fraisE)}</td><td>${eur(t.prodEu)}</td><td>−${eur(t.psFil)}</td>`+
-    `<td>${eur(t.perfUc)}</td><td>−${eur(t.fraisG)}</td><td>${eur(t.rachB)}</td><td>${eur(t.base)}</td>`+
-    `<td>${eur(t.abatt)}</td><td>−${eur(t.ir)}</td><td>−${eur(t.psR)}</td><td>${eur(t.rachN)}</td>`+
+  const cz = v => v ? eur(v) : '—';            // cumul nul : tiret plutôt que « 0 € »
+  const cn = v => v ? '−'+eur(v) : '—';        // idem pour les colonnes en déduction
+  h += '</tbody><tfoot><tr><td colspan="2">Cumuls</td>'+
+    `<td>${cz(t.vers)}</td><td>${cn(t.fraisE)}</td><td>${eur(t.prodEu)}</td><td>${cn(t.psFil)}</td>`+
+    `<td>${eur(t.perfUc)}</td><td>${cn(t.fraisG)}</td><td>${cz(t.rachB)}</td><td>${cz(t.base)}</td>`+
+    `<td>${cz(t.abatt)}</td><td>${cn(t.ir)}</td><td>${cn(t.psR)}</td><td>${cz(t.rachN)}</td>`+
     `<td>${eur(t.P)}</td><td>${eur(t.V)}</td></tr></tfoot>`;
   document.getElementById('tblDet').innerHTML = h;
 
-  /* ---- méthode ---- */
+  /* ---- hypothèses retenues ---- */
   const k = (()=>{ const preG=p.primesInitPre+p.autresPre, postG=(p.primesInit-p.primesInitPre)+t.vers+p.autresPost;
     return postG>0 ? Math.max(0,Math.min(1,(SEUIL_150-preG)/postG)) : 1; })();
+  const convTxt = (c)=> c==='net' ? 'net de frais de gestion' : 'brut de frais de gestion';
   document.getElementById('method').innerHTML = `
-   <strong>Assiette du rachat.</strong> Le produit imposable est calculé selon la règle du prorata de l’article 125-0 A du CGI :
-   <em>rachat − (primes nettes versées × rachat ÷ valeur de rachat)</em>. Les primes déjà remboursées lors des rachats
-   antérieurs sont retirées de l’assiette ; lorsque le contrat est en moins-value, la part de primes remboursée est plafonnée
-   au montant du rachat, conformément à la tolérance admise depuis le 31 mai 2010.
    <ul>
+     <li><strong>Période</strong> — ${libMois(p.A0)} à ${libMois(projFin)}, soit ${p.duree} ans. Antériorité fiscale décomptée depuis ${libMois(p.Asousc)} : le contrat atteint huit ans en ${libMois(p.Asousc + 96)}.</li>
+     <li><strong>Allocation</strong> — ${nf0.format(p.alloc*100)} % fonds en euros à ${nf1.format(p.rEuro*100)} % (${convTxt(p.euroNet)}), ${nf0.format((1-p.alloc)*100)} % unités de compte à ${nf1.format(p.rUC*100)} % (${convTxt(p.ucNet)}). ${p.reb?'Rééquilibrage annuel au 31 décembre.':'Allocation laissée libre de dériver.'}</li>
+     <li><strong>Frais</strong> — ${nf1.format(p.fraisVers*100)} % sur le versement initial et les versements ponctuels, ${nf1.format(p.fraisVersProg*100)} % sur les versements programmés${(p.euroNet==='brut'||p.ucNet==='brut')?`, puis ${nf2.format(p.fgEuro*100)} % et ${nf2.format(p.fgUC*100)} % de frais de gestion annuels sur les poches dont le rendement est saisi brut`:'. Les frais de gestion sont réputés inclus dans les taux saisis'}.</li>
      <li><strong>Impôt sur le revenu</strong> — ${p.regime==='pfu'
-        ? `prélèvement forfaitaire unique : 12,8 % avant huit ans ; au-delà, 7,5 % sur la fraction des produits correspondant aux primes n’excédant pas 150 000 € et 12,8 % au-delà. Sur vos hypothèses, ${nf0.format(k*100)} % des produits postérieurs au 27/09/2017 relèvent du taux de 7,5 %.`
-        : `option pour le barème progressif au taux marginal de ${pct(p.tmi)}, avec restitution de ${pct(CSG_DED)} de CSG déductible du revenu global de l’année suivante. Cette option est globale à l’ensemble des revenus mobiliers du foyer et irrévocable.`}</li>
-     <li><strong>Abattement des huit ans</strong> — ${p.abattOn? `${eur(p.abattPlein)} par an${p.abattUtil?`, dont ${eur(p.abattUtil)} déjà consommés sur d’autres contrats`:''}, imputés en priorité sur les produits des primes antérieures au 27/09/2017, puis sur ceux taxés à 7,5 %. Il ne réduit que l’impôt sur le revenu : les 17,2 % de prélèvements sociaux restent dus sur la totalité des produits.` : 'désactivé dans cette simulation.'}</li>
-     <li><strong>Prélèvements sociaux</strong> — 17,2 %. Sur le compartiment en euros, ils sont prélevés chaque 31 décembre à l’inscription des produits en compte (CSS art. L. 136-7) : la poche euro capitalise donc nette de PS. Sur les unités de compte, ils ne sont dus qu’au rachat, et l’outil retranche de l’assiette la fraction de plus-value ayant déjà supporté les prélèvements.</li>
-     <li><strong>Frais</strong> — les frais sur versement s’imputent sur le capital investi mais restent compris dans les primes versées opposables à l’administration. Les frais de gestion sont ${p.euroNet==='net'&&p.ucNet==='net'?'réputés inclus dans les taux saisis':'prélevés sur l’encours au rythme mensuel'}.</li>
+        ? `PFU. Sur ces hypothèses, ${nf0.format(k*100)} % des produits postérieurs au 27/09/2017 relèvent du taux de 7,5 % au-delà de huit ans, le solde de 12,8 %.`
+        : `option pour le barème au taux marginal de ${pct(p.tmi)}, avec restitution de ${pct(CSG_DED)} de CSG déductible l’année suivante.`}</li>
+     <li><strong>Abattement des huit ans</strong> — ${p.abattOn? `${eur(p.abattPlein)} par an${p.abattUtil?`, dont ${eur(p.abattUtil)} déjà consommés sur d’autres contrats`:''}.` : 'désactivé dans cette simulation.'}</li>
      <li><strong>Rachats</strong> — ${p.rachOn ? (p.rBase==='interets'
-        ? `pilotés à concurrence des intérêts générés : à chaque échéance, le rachat brut est égal à la valeur du contrat diminuée du capital de référence figé à l’entrée en phase de retrait (${p.rPreserve==='const'?'lui-même indexé sur l’inflation':'maintenu en euros courants'}). En l’absence de performance, aucun rachat n’est opéré.`
-        : (p.rBase==='net'
-          ? 'pilotés en net : le rachat brut est résolu échéance par échéance pour que la somme encaissée corresponde exactement au montant visé.'
-          : 'pilotés en brut : la fiscalité s’impute sur le montant désinvesti.')) : 'aucun rachat programmé sur la période.'}</li>
-     <li><strong>Périmètre retenu</strong> — ${p.expert
+        ? `plafonnés aux intérêts générés, de ${libMois(p.rA)} à ${libMois(p.rB)}, capital de référence ${p.rPreserve==='const'?'indexé sur l’inflation':'maintenu en euros courants'}.`
+        : `${p.rBase==='net'?'pilotés en net encaissé':'pilotés en brut désinvesti'}, ${eur(p.rMontant)} par échéance ${({1:'mensuelle',3:'trimestrielle',6:'semestrielle',12:'annuelle'})[p.rPer]}, de ${libMois(p.rA)} à ${libMois(p.rB)}${p.rIdx?`, indexés de ${pct(p.rIdx)} par an`:''}.`) : 'aucun rachat programmé sur la période.'}${p.rTot?' Rachat total au terme.':''}</li>
+     <li><strong>Périmètre</strong> — ${p.expert
         ? 'mode expert : antériorité, encours préexistant et autres contrats du foyer pris en compte.'
-        : 'mode simplifié : contrat souscrit au premier jour de la projection, sans antériorité, sans encours préexistant et sans autre contrat dans le foyer. Le seuil des 150 000 € et l’abattement annuel s’apprécient donc sur ce seul contrat.'}</li>
-     <li><strong>Capitalisation</strong> — pas mensuel, conversion actuarielle du taux annuel <em>(1+t)<sup>1/12</sup>−1</em>. Versements en début de mois, rachats en fin de mois, arrêté du fonds en euros au 31 décembre.</li>
+        : 'mode simplifié : contrat souscrit à la date d’effet, sans encours préexistant ni autre contrat dans le foyer. Le seuil des 150 000 € et l’abattement s’apprécient donc sur ce seul contrat.'}</li>
    </ul>
-   <div class="note" style="margin-top:12px"><strong>Ce que l’outil ne modélise pas.</strong> La fiscalité du dénouement par décès (art. 990 I et 757 B du CGI),
-   la sortie en rente viagère, le décalage de trésorerie entre le prélèvement forfaitaire non libératoire opéré à la source par l’assureur
-   et la régularisation de l’année suivante, la dispense de prélèvement sous condition de revenu fiscal de référence, les contrats
-   luxembourgeois et la situation des non-résidents. Les contrats souscrits avant 1983 ou investis en actions (« DSK », « NSK »)
-   relèvent de régimes propres non repris ici.</div>`;
+   <div class="note" style="margin-top:12px">Le détail de la méthode, la fiche de rappel sur la fiscalité de l’assurance-vie et la liste de ce que l’outil ne modélise pas figurent dans l’onglet <strong>Méthode et documentation</strong>.</div>`;
 
   if (document.getElementById('panel-obj').classList.contains('on')) planObj();
 }
@@ -1382,23 +1800,23 @@ function planObj(){ clearTimeout(window._objT); window._objT = setTimeout(render
 /* ============================ ONGLET OBJECTIF =========================== */
 function paramsObjectif(){
   const p = readParams();
-  const oDeb = Math.max(1, Math.round(num('oDebRach')));
-  const oFin = Math.max(oDeb, Math.round(num('oFinRach')));
+  const oDeb = AM(int('oAnneeDeb'), int('oMoisDeb'));
+  const oFin = Math.max(oDeb, AM(int('oAnneeFin'), int('oMoisFin')));
   const mode = T.oMode;
-  p.duree = Math.min(60, oFin);
-  p.vpDeb = 1; p.vpFin = Math.max(1, oDeb - 1); p.vpPer = 1;
+  p.M = Math.max(1, oFin - p.A0 + 1);
+  p.duree = Math.max(1, Math.round(p.M / 12));
+  p.vpA = p.A0; p.vpB = Math.max(p.A0, oDeb - 1); p.vpPer = 1;
   p.vpu = []; p.rpu = [];
   p.rachOn = true; p.rTot = false;
-  p.rPer = parseInt(document.getElementById('oPer').value);
-  p.rDeb = oDeb; p.rFin = oFin;
+  p.rPer = int('oPer');
+  p.rA = oDeb; p.rB = oFin;
   if (mode === 'interets'){
-    p.rBase = 'interets'; p.rMontant = 0; p.rIdx = 0; p.rPreserve = T.oPreserve;
+    p.rBase = 'interets'; p.rMontant = 0; p.rIdx = 0; p.rPreserve = p.expert ? T.oPreserve : 'cour';
   } else {
     p.rBase = 'net'; p.rMontant = num('oNet'); p.rIdx = num('oIdx')/100;
   }
   if (T.oInc === 'mens'){ p.vInit = num('oFixe'); p.vpMontant = 0; }
   else { p.vpMontant = num('oFixe'); p.vInit = 0; }
-  // en mode « intérêts », la cible porte sur le revenu net de la première année de retrait
   const cible = (mode === 'interets') ? num('oNet') * (12 / p.rPer) : num('oResid');
   return {p, oDeb, oFin, cible, mode};
 }
@@ -1413,7 +1831,7 @@ function renderObj(){
     T.oInc === 'mens' ? 'Versement mensuel nécessaire' : 'Capital initial nécessaire';
   document.getElementById('oIdxWrap').style.display   = inte ? 'none' : '';
   document.getElementById('oResidWrap').style.display = inte ? 'none' : '';
-  document.getElementById('oPresWrap').style.display  = inte ? '' : 'none';
+  document.getElementById('oPresWrap').style.display  = (inte && p.expert) ? '' : 'none';
 
   const x = resoudre(p, cle, cible, mode);
   const box = document.getElementById('oResVal');
@@ -1429,27 +1847,29 @@ function renderObj(){
   const ov = {}; ov[cle] = x;
   const r = simulate(p, ov);
   const t = r.tot;
-  const capDep = (r.rows[oDeb-2] || r.rows[0]).V;
-  const l1 = r.rows[oDeb-1], lN = r.rows[oFin-1];
+  const yDeb = anOf(oDeb), yFin = anneeFinPleine(p);
+  const lPrec = ligneAnnee(r, yDeb - 1);
+  const capDep = lPrec ? lPrec.V : (r.rows[0] ? r.rows[0].V : 0);
+  const yCal = anneeCalage(p);
+  const lC = ligneAnnee(r, yCal), lZ = ligneAnnee(r, yFin), l1 = ligneAnnee(r, yDeb);
 
   box.innerHTML = eur(x) + (T.oInc==='mens' ? '<span class="un">&nbsp;par mois</span>' : '');
   document.getElementById('oResHint').textContent = T.oInc === 'mens'
-    ? `à verser chaque mois de l’année 1 à l’année ${oDeb-1}${num('oFixe')?`, en complément d’un versement initial de ${eur(num('oFixe'))}`:''}, frais sur versement de ${pct(p.fraisVersProg)} inclus.`
-    : `à verser en une fois à l’ouverture${num('oFixe')?`, en complément de ${eur(num('oFixe'))} par mois`:''}, frais sur versement de ${pct(p.fraisVers)} inclus.`;
+    ? `à verser chaque mois de ${libMois(p.A0)} à ${libMois(p.vpB)}${num('oFixe')?`, en complément d’un versement initial de ${eur(num('oFixe'))}`:''}, frais sur versement de ${pct(p.fraisVersProg)} inclus.`
+    : `à verser en une fois en ${libMois(p.A0)}${num('oFixe')?`, en complément de ${eur(num('oFixe'))} par mois`:''}, frais sur versement de ${pct(p.fraisVers)} inclus.`;
 
-  const lC = r.rows[anneeCalage(p)-1];
   const krs = inte ? [
     ['Effort total de constitution', eur(t.vers), ''],
-    [`Capital atteint à l’entame des rachats (${p.anneeDeb+oDeb-2})`, eur(capDep), ''],
-    [`Revenu net en régime de croisière (${p.anneeDeb+anneeCalage(p)-1})`, eur(lC?lC.rachN:0), 'gain'],
-    [`Revenu net — ${p.anneeDeb+oFin-1}`, eur(lN?lN.rachN:0), 'gain'],
+    [`Capital atteint fin ${yDeb-1}`, eur(capDep), ''],
+    [`Revenu net en régime de croisière (${yCal})`, eur(lC?lC.rachN:0), 'gain'],
+    [`Revenu net — ${yFin}`, eur(lZ?lZ.rachN:0), 'gain'],
     ['Rachats bruts cumulés', eur(t.rachB), ''],
     ['Fiscalité totale supportée', eur(t.fiscalite), 'bad'],
     ['Capital préservé au terme', eur(t.V), ''],
     ['TRI net annualisé', t.tri!==null? nf2.format(t.tri*100)+' %':'—', '']
   ] : [
     ['Effort total de constitution', eur(t.vers), ''],
-    [`Capital atteint à l’entame des rachats (${p.anneeDeb+oDeb-2})`, eur(capDep), ''],
+    [`Capital atteint fin ${yDeb-1}`, eur(capDep), ''],
     ['Rachats bruts cumulés', eur(t.rachB), ''],
     ['Rachats nets encaissés', eur(t.rachN), 'gain'],
     ['Fiscalité totale supportée', eur(t.fiscalite), 'bad'],
@@ -1458,17 +1878,17 @@ function renderObj(){
   ];
   let note = '';
   if (inte){
-    const nAns = Math.max(1, oFin - oDeb);
-    const reel = (lN?lN.rachN:0) / Math.pow(1+p.inflation, nAns);
-    note = `<div class="note" style="margin-top:14px"><strong>Lecture.</strong> Le capital n’est pas entamé : ${eur(t.V)} restent disponibles au terme, pour la clause bénéficiaire ou une seconde phase de retrait. En contrepartie, le revenu de ${p.anneeDeb+oFin-1} ne représente que ${eur(reel)} en euros de ${p.anneeDeb+oDeb-1}${p.rPreserve==='const'?' — l’indexation du capital de référence limite déjà cette érosion.':', l’inflation n’étant pas neutralisée.'}
-      ${oFin>oDeb?`Le calibrage porte sur ${p.anneeDeb+anneeCalage(p)-1} : la première année de retrait est mécaniquement majorée (${eur(l1?l1.rachN:0)}), le prélèvement social annuel sur le fonds en euros n’amputant la valeur du contrat qu’au 31 décembre.`:''}</div>`;
+    const nAns = Math.max(1, yFin - yCal);
+    const reel = (lZ?lZ.rachN:0) / Math.pow(1+p.inflation, nAns);
+    note = `<div class="note" style="margin-top:14px"><strong>Lecture.</strong> Le capital n’est pas entamé : ${eur(t.V)} restent disponibles au terme, pour la clause bénéficiaire ou une seconde phase de retrait.${p.inflation>0?` En contrepartie, le revenu de ${yFin} ne représente que ${eur(reel)} en euros de ${yCal}${p.rPreserve==='const'?' — l’indexation du capital de référence limite déjà cette érosion.':', l’inflation n’étant pas neutralisée.'}`:''}
+      ${yCal>yDeb?` Le calibrage porte sur ${yCal} : ${yDeb} est mécaniquement majorée (${eur(l1?l1.rachN:0)}), le prélèvement social annuel sur le fonds en euros n’amputant la valeur du contrat qu’au 31 décembre.`:''}</div>`;
   }
   document.getElementById('oKrs').innerHTML = krs.map(k=>
     `<div class="kr"><span class="kl">${k[0]}</span><span class="kv ${k[2]}">${k[1]}</span></div>`).join('') + note;
-  const perLib = ({1:'par mois',3:'par trimestre',12:'par an'})[p.rPer];
+  const perLib = ({1:'par mois',3:'par trimestre',12:'par an'})[p.rPer] || 'par échéance';
   document.getElementById('oSub').textContent = inte
-    ? `${eur(num('oNet'))} nets ${perLib} servis par les seuls intérêts, de ${p.anneeDeb+oDeb-1} à ${p.anneeDeb+oFin-1}`
-    : `${eur(num('oNet'))} nets ${perLib} de ${p.anneeDeb+oDeb-1} à ${p.anneeDeb+oFin-1}`;
+    ? `${eur(num('oNet'))} nets ${perLib} servis par les seuls intérêts, de ${libMois(oDeb)} à ${libMois(oFin)}`
+    : `${eur(num('oNet'))} nets ${perLib} de ${libMois(oDeb)} à ${libMois(oFin)}`;
 
   if (chartObj) chartObj.destroy();
   let c = 0; const cv = r.rows.map(z=>{ c += z.vers; return c; });
@@ -1501,8 +1921,9 @@ function renderObj(){
 }
 
 function sensibilite(p, cle, cible, oDeb, oFin, mode){
-  const durees = [5,10,15,20,25,30].filter(d => d < oFin);
-  if (!durees.includes(oDeb-1) && oDeb-1 > 0) durees.push(oDeb-1);
+  const dRef = Math.round((oDeb - p.A0) / 12);
+  const durees = [5,10,15,20,25,30].filter(d => p.A0 + d*12 <= oFin);
+  if (dRef > 0 && !durees.includes(dRef)) durees.push(dRef);
   durees.sort((a,b)=>a-b);
   let h = `<thead><tr><th>Durée de constitution</th><th>1<sup>er</sup> rachat</th>
     <th>${T.oInc==='mens'?'Versement mensuel requis':'Capital initial requis'}</th>
@@ -1511,14 +1932,15 @@ function sensibilite(p, cle, cible, oDeb, oFin, mode){
     <th>Fiscalité totale</th><th>TRI net</th></tr></thead><tbody>`;
   durees.forEach(d=>{
     const q = JSON.parse(JSON.stringify(p));
-    q.vpFin = d; q.rDeb = d+1;
+    q.rA = p.A0 + d*12; q.vpB = Math.max(p.A0, q.rA - 1);
     const xx = resoudre(q, cle, cible, mode);
-    if (xx === null){ h += `<tr><td>${d} ans</td><td>${p.anneeDeb+d}</td><td colspan="6" style="text-align:center;color:#B4453C">hors d’atteinte</td></tr>`; return; }
+    if (xx === null){ h += `<tr><td>${d} ans</td><td>${libMois(q.rA)}</td><td colspan="6" style="text-align:center;color:#B4453C">hors d’atteinte</td></tr>`; return; }
     const o2 = {}; o2[cle] = xx;
     const rr = simulate(q, o2);
-    const cap = (rr.rows[d-1]||rr.rows[0]).V;
-    const cls = (d === oDeb-1) ? ' style="background:#F0F3FB;font-weight:600"' : '';
-    h += `<tr${cls}><td>${d} ans</td><td>${p.anneeDeb+d}</td>
+    const lp = ligneAnnee(rr, anOf(q.rA) - 1);
+    const cap = lp ? lp.V : (rr.rows[0] ? rr.rows[0].V : 0);
+    const cls = (d === dRef) ? ' style="background:#F0F3FB;font-weight:600"' : '';
+    h += `<tr${cls}><td>${d} ans</td><td>${libMois(q.rA)}</td>
       <td class="b">${eur(xx)}${T.oInc==='mens'?' /mois':''}</td>
       <td>${eur(rr.tot.vers)}</td><td>${eur(cap)}</td>
       <td class="pos">${eur(mode==='interets'? rr.tot.V : rr.tot.rachN)}</td><td class="neg">${eur(rr.tot.fiscalite)}</td>
@@ -1555,23 +1977,33 @@ function bind(){
     }
   });
 
+  const prochaineDate = (arr, decalage) => {
+    if (arr.length){ const d = arr[arr.length-1]; return {an:d.an+1, mois:d.mois}; }
+    const base = AM(int('anneeDeb'), int('moisDeb')) + decalage*12;
+    return {an:anOf(base), mois:moisOf(base)};
+  };
   document.getElementById('addVpu').addEventListener('click',()=>{
-    VPU.push({an:Math.min(readParams().duree, VPU.length?VPU[VPU.length-1].an+1:5), montant:10000});
+    const d = prochaineDate(VPU, 4);
+    VPU.push({an:d.an, mois:d.mois, montant:10000});
     renderRows(); renderAll();
   });
   document.getElementById('addRpu').addEventListener('click',()=>{
-    RPU.push({an:Math.min(readParams().duree, RPU.length?RPU[RPU.length-1].an+1:10), montant:20000, base:'net'});
+    const d = prochaineDate(RPU, 9);
+    RPU.push({an:d.an, mois:d.mois, montant:20000, base:'net'});
     renderRows(); renderAll();
   });
 
+  const majLigne = el => {
+    const arr = el.dataset.t === 'v' ? VPU : RPU;
+    const o = arr[parseInt(el.dataset.i)];
+    if (!o) return;
+    o[el.dataset.k] = (el.dataset.k === 'base') ? el.value : (parseFloat(el.value)||0);
+    renderAll();
+  };
+
   document.body.addEventListener('input', e=>{
     const el = e.target;
-    if (el.dataset && el.dataset.t){
-      const arr = el.dataset.t === 'v' ? VPU : RPU;
-      const o = arr[parseInt(el.dataset.i)];
-      if (o) o[el.dataset.k] = (el.dataset.k === 'base') ? el.value : (parseFloat(el.value)||0);
-      renderAll(); return;
-    }
+    if (el.dataset && el.dataset.t){ majLigne(el); return; }
     if (el.id === 'alloc'){
       const v = parseInt(el.value);
       document.getElementById('allocE').textContent = v;
@@ -1581,59 +2013,139 @@ function bind(){
     if (el.closest('#panel-obj')) planObj(); else if (el.tagName === 'INPUT' || el.tagName === 'SELECT') renderAll();
   });
   document.body.addEventListener('change', e=>{
-    if (e.target.tagName === 'SELECT'){ if (e.target.closest('#panel-obj')) planObj(); else renderAll(); }
+    const el = e.target;
+    if (el.dataset && el.dataset.t){ majLigne(el); return; }
+    if (el.closest('#panel-proj')){
+      if (CHAMPS_CAL.indexOf(el.id) >= 0) bornerCalendrier();
+      renderAll(); return;
+    }
+    if (el.tagName === 'SELECT'){ if (el.closest('#panel-obj')) planObj(); }
   });
+
+  // les bulles sont calées à l'ouverture : le contenu de la page bouge
+  // (mode simplifié/expert, champs grisés), une position figée serait fausse
+  ['mouseover','focusin'].forEach(t => document.body.addEventListener(t, e=>{
+    const ic = e.target.closest && e.target.closest('.info');
+    if (ic) placerBulle(ic);
+  }));
 
   document.getElementById('btnPrint').addEventListener('click',()=>window.print());
   document.getElementById('btnReset').addEventListener('click',()=>location.reload());
   document.getElementById('btnCsv').addEventListener('click', exportCsv);
+  document.getElementById('btnWord').addEventListener('click', exportWord);
   document.getElementById('btnObjToProj').addEventListener('click', reporter);
 }
 
+/* ============================== EXPORTS ================================= */
 function exportCsv(){
   if (!LAST) return;
   const p = LASTP, t = LAST.tot;
-  const head = ['Annee n','Annee','Anciennete','Versements','Frais entree','Produits fonds euros',
+  const head = ['Annee','Anciennete (mois)','Versements','Frais entree','Produits fonds euros',
     'PS fil de l eau','Perf UC','Frais de gestion','Rachat brut','Assiette IR','Abattement',
     'Impot sur le revenu','PS sur rachat','Rachat net','Primes nettes','Valeur au 31/12'];
   const r2 = v => (Math.round(v*100)/100).toString().replace('.',',');
   const lines = [head.join(';')];
-  LAST.rows.forEach(r=> lines.push([r.an,r.annee,r.anc,r.vers,r.fraisE,r.prodEu,r.psFil,r.perfUc,
-    r.fraisG,r.rachB,r.base,r.abatt,r.ir,r.psR,r.rachN,r.P,r.V].map(r2).join(';')));
-  lines.push(['TOTAL','','',t.vers,t.fraisE,t.prodEu,t.psFil,t.perfUc,t.fraisG,t.rachB,t.base,
-    t.abatt,t.ir,t.psR,t.rachN,t.P,t.V].map((v,i)=> i<3? v : r2(v)).join(';'));
+  LAST.rows.forEach(r=> lines.push([r.annee,r.ancMois,r.vers,r.fraisE,r.prodEu,r.psFil,r.perfUc,
+    r.fraisG,r.rachB,r.base,r.abatt,r.ir,r.psR,r.rachN,r.P,r.V]
+    .map((v,i)=> i<2? v : r2(v)).join(';')));
+  lines.push(['TOTAL','',t.vers,t.fraisE,t.prodEu,t.psFil,t.perfUc,t.fraisG,t.rachB,t.base,
+    t.abatt,t.ir,t.psR,t.rachN,t.P,t.V].map((v,i)=> i<2? v : r2(v)).join(';'));
   lines.push('');
-  lines.push('Hypotheses;'+[`Allocation ${nf0.format(p.alloc*100)}% euro`,
-    `Fonds euro ${nf1.format(p.rEuro*100)}%`, `UC ${nf1.format(p.rUC*100)}%`,
+  lines.push('Hypotheses;'+[`Periode ${libMois(p.A0)} - ${libMois(p.A0+p.M-1)}`,
+    `Allocation ${nf0.format(p.alloc*100)}% euro`,
+    `Fonds euro ${nf1.format(p.rEuro*100)}% (${p.euroNet})`, `UC ${nf1.format(p.rUC*100)}% (${p.ucNet})`,
     `Frais versement ${nf1.format(p.fraisVers*100)}%`,
     `Regime ${p.regime==='pfu'?'PFU':'Bareme '+nf0.format(p.tmi*100)+'%'}`,
     `Abattement ${p.abattOn? eur(p.abattPlein):'desactive'}`].join(';'));
-  const blob = new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv;charset=utf-8;'});
+  const blob = new Blob(['﻿'+lines.join('\r\n')],{type:'text/csv;charset=utf-8;'});
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = `assurance-vie_${p.anneeDeb}-${p.anneeDeb+p.duree-1}.csv`;
-  a.click();
+  a.download = `assurance-vie_${anOf(p.A0)}-${anOf(p.A0+p.M-1)}.csv`;
+  a.click(); URL.revokeObjectURL(a.href);
 }
 
+/* Export Word — Calibri 10, en-tête #2F5496 sur texte blanc, cellules centrées
+   horizontalement et verticalement, table en largeur 100 % pour que Word
+   applique « Ajuster à la fenêtre » à l'ouverture du document. */
+function exportWord(){
+  if (!LAST){ alert('Aucune simulation à exporter.'); return; }
+  const p = LASTP, t = LAST.tot;
+  const F   = 'font-family:Calibri,Carlito,Arial,sans-serif;font-size:10.0pt;';
+  const CTR = 'text-align:center;vertical-align:middle;';
+  const TH  = `border:1px solid #999999;padding:5px 6px;background:#2F5496;color:#FFFFFF;${CTR}${F}font-weight:bold;`;
+  const TD  = `border:1px solid #BFBFBF;padding:4px 6px;${CTR}${F}`;
+  const TF  = `border:1px solid #999999;padding:5px 6px;background:#D9E2F3;color:#1F3864;${CTR}${F}font-weight:bold;`;
+  const w   = v => nf0.format(Math.round(v||0))+' €';
+
+  const cols = ['Année','Versements','Produits (fonds € + UC)','Prélèvements sociaux',
+                'Rachats bruts','Rachats nets','Valeur au 31/12'];
+  const head = `<tr>${cols.map(c=>`<th style="${TH}">${c}</th>`).join('')}</tr>`;
+  const body = LAST.rows.map(r=>{
+    const cells = [r.annee + (r.nbMois<12 ? ` (${r.nbMois} mois)` : ''),
+      r.vers?w(r.vers):'—', w(r.prodEu + r.perfUc), w(r.psFil + r.psR),
+      r.rachB?w(r.rachB):'—', r.rachN?w(r.rachN):'—', w(r.V)];
+    return `<tr>${cells.map(c=>`<td style="${TD}">${c}</td>`).join('')}</tr>`;
+  }).join('');
+  const wd = v => v ? w(v) : '—';
+  const foot = `<tr>${['Total', wd(t.vers), w(t.prodEu+t.perfUc), wd(t.psFil+t.psR),
+      wd(t.rachB), wd(t.rachN), w(t.V)].map(c=>`<td style="${TF}">${c}</td>`).join('')}</tr>`;
+
+  const projFin = p.A0 + p.M - 1;
+  const conv = c => c==='net' ? 'net de frais' : 'brut de frais';
+  const hyp = [
+    `<strong>Période :</strong> ${libMois(p.A0)} à ${libMois(projFin)} (${p.duree} ans)`,
+    `<strong>Allocation :</strong> ${nf0.format(p.alloc*100)} % fonds en euros à ${nf1.format(p.rEuro*100)} % (${conv(p.euroNet)}) · ${nf0.format((1-p.alloc)*100)} % unités de compte à ${nf1.format(p.rUC*100)} % (${conv(p.ucNet)})`,
+    `<strong>Frais sur versement :</strong> ${nf1.format(p.fraisVers*100)} %` +
+      ((p.euroNet==='brut'||p.ucNet==='brut') ? ` · <strong>Frais de gestion :</strong> ${nf2.format(p.fgEuro*100)} % / ${nf2.format(p.fgUC*100)} %` : ''),
+    `<strong>Fiscalité :</strong> ${p.regime==='pfu'?'prélèvement forfaitaire unique':'barème progressif, TMI '+pct(p.tmi)} · abattement des huit ans ${p.abattOn?eur(p.abattPlein)+' par an':'désactivé'}`,
+    p.rachOn ? `<strong>Rachats :</strong> ${p.rBase==='interets'?'plafonnés aux intérêts générés':(p.rBase==='net'?'pilotés en net encaissé, '+eur(p.rMontant)+' par échéance':'pilotés en brut, '+eur(p.rMontant)+' par échéance')}, de ${libMois(p.rA)} à ${libMois(p.rB)}` : '<strong>Rachats :</strong> aucun'
+  ].join('<br>');
+
+  const today = new Date().toLocaleDateString('fr-FR',{day:'2-digit',month:'long',year:'numeric'});
+  const html = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'><title>Projection assurance-vie</title><style>
+@page{size:A4 landscape;margin:1.5cm;}
+body{font-family:Calibri,Carlito,Arial,sans-serif;font-size:10.0pt;color:#0B0B0A;}
+h1{font-family:Calibri,Carlito,Arial,sans-serif;font-size:15pt;color:#2F5496;margin:0 0 6px;}
+p{font-size:10pt;color:#52514E;line-height:1.45;margin:0 0 6px;}
+.note{font-size:8.5pt;color:#898781;border-top:1px solid #DDDDDD;padding-top:6px;margin-top:14px;}
+</style></head><body>
+<h1>Projection d'un contrat d'assurance-vie</h1>
+<p><strong>Date d'édition :</strong> ${today}</p>
+<p>${hyp}</p>
+<br>
+<table style="width:100%;border-collapse:collapse;table-layout:auto;mso-table-lspace:0pt;mso-table-rspace:0pt;">
+<thead>${head}</thead><tbody>${body}${foot}</tbody></table>
+<div class="note">Les produits sont présentés bruts de prélèvements sociaux ; la colonne « Prélèvements sociaux » regroupe ceux acquittés au 31 décembre sur le fonds en euros et ceux prélevés lors des rachats. Les rachats nets s'entendent après impôt sur le revenu et prélèvements sociaux. Simulation à caractère indicatif, établie sur des hypothèses de rendement constantes — document réservé à un usage professionnel interne. Ne constitue ni un conseil en investissement ni une consultation fiscale.</div>
+</body></html>`;
+
+  const blob = new Blob(['﻿'+html],{type:'application/msword'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `projection_assurance-vie_${anOf(p.A0)}-${anOf(projFin)}.doc`;
+  a.click(); URL.revokeObjectURL(a.href);
+}
+
+/* ------------------------- report vers la projection -------------------- */
 function reporter(){
   const {p, oDeb, oFin, cible, mode} = paramsObjectif();
   const cle = T.oInc === 'mens' ? 'vpMontant' : 'vInit';
   const x = resoudre(p, cle, cible, mode);
   if (x === null) return;
-  document.getElementById('duree').value  = oFin;
-  document.getElementById('vpDeb').value  = 1;
-  document.getElementById('vpFin').value  = oDeb - 1;
-  document.getElementById('vpPer').value  = 1;
-  document.getElementById('rDeb').value   = oDeb;
-  document.getElementById('rFin').value   = oFin;
-  document.getElementById('rMontant').value = num('oNet');
-  document.getElementById('rPer').value   = document.getElementById('oPer').value;
-  document.getElementById('rIdx').value   = (T.oMode==='interets') ? 0 : num('oIdx');
-  if (T.oInc === 'mens'){ document.getElementById('vpMontant').value = Math.round(x); document.getElementById('vInit').value = num('oFixe'); }
-  else { document.getElementById('vInit').value = Math.round(x); document.getElementById('vpMontant').value = num('oFixe'); }
+  const set = (id,v)=> document.getElementById(id).value = v;
+  set('duree', Math.max(1, Math.ceil(p.M/12)));
+  set('vpMoisDeb', moisOf(p.A0));  set('vpAnneeDeb', anOf(p.A0));
+  set('vpMoisFin', moisOf(p.vpB)); set('vpAnneeFin', anOf(p.vpB));
+  set('vpPer', 1);
+  set('rMoisDeb', moisOf(oDeb));   set('rAnneeDeb', anOf(oDeb));
+  set('rMoisFin', moisOf(oFin));   set('rAnneeFin', anOf(oFin));
+  set('rMontant', num('oNet'));
+  set('rPer', document.getElementById('oPer').value);
+  set('rIdx', (mode==='interets') ? 0 : num('oIdx'));
+  if (T.oInc === 'mens'){ set('vpMontant', Math.round(x)); set('vInit', num('oFixe')); }
+  else { set('vInit', Math.round(x)); set('vpMontant', num('oFixe')); }
   T.rPreserve = T.oPreserve;
-  ['rachOn:oui','rBase:'+(T.oMode==='interets'?'interets':'net'),'rTot:non','rPreserve:'+T.oPreserve].forEach(s=>{
-    const [g,v] = s.split(':');
+  ['rachOn:oui','rBase:'+(mode==='interets'?'interets':'net'),'rTot:non','rPreserve:'+T.oPreserve].forEach(s=>{
+    const i = s.indexOf(':'), g = s.slice(0,i), v = s.slice(i+1);
     document.querySelectorAll(`.tg[data-g="${g}"]`).forEach(b=> b.classList.toggle('on', b.dataset.v===v));
     T[g] = v;
   });
@@ -1643,14 +2155,16 @@ function reporter(){
 }
 
 /* ------------------------------- démarrage ------------------------------ */
-document.getElementById('alloc').style.setProperty('--p','70%');
+remplirMois();
+document.getElementById('alloc').style.setProperty('--p','60%');
 renderRows();
 bind();
 renderAll();
+
 </script>
 <script>
 /* ═══════════════════════════════════════════════════════════
-   Logo LOCA — prisme filaire piloté au pointeur.
+   Logo — prisme filaire piloté au pointeur.
    Angle de repos : 0° sur les deux axes. La variable CSS --prof
    pilote l'opacité des couches de profondeur et vaut 0 à plat,
    ce qui évite l'empilement opaque du logo vu de face.
