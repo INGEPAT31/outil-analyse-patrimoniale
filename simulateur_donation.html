@@ -518,10 +518,13 @@ function calcul(){
     const bareme=getBaremeEmol(typeAsset);const{em,details:rows,ajust}=emolPlafonne(vppPD,bareme,hasTaxesImmo(typeAsset));
     const tva=em*0.20,emolTTC=em+tva;
     let tpf=0,fr=0,csi=0;
-    if(hasTaxesImmo(typeAsset)){const at=typeD==='NP'?vppPD*npPct/100:vppPD;tpf=at*0.006;fr=tpf*0.0237;csi=Math.max(at*0.001,CSI_MIN);}
+    if(hasTaxesImmo(typeAsset)){const at=typeD==='NP'?vppPD*npPct/100:vppPD;tpf=at*0.006;fr=tpf*0.0237;csi=at*0.001;}
     totEB+=em;totTva+=tva;totTTC+=emolTTC;totTpf+=tpf;totRecouv+=fr;totCsi+=csi;
     allDet.push({i,vppPart:vppPD,npPct,emolBrut:em,tva,emolTTC,tpf,fr,csi,rows,ajust});
   }
+  // CSI : un acte = une formalité de publicité foncière = une seule contribution,
+  // donc un seul minimum de perception quel que soit le nombre de donateurs (CGI art. 879)
+  if(totCsi>0)totCsi=Math.max(totCsi,CSI_MIN);
   const valT=typeD==='NP'?ages.reduce((s,age)=>s+vppPD*getNP(age).np/100,0):vpp;
   const total=totTTC+totTpf+totRecouv+totCsi+debours;
 
@@ -960,13 +963,14 @@ function sgCalculer(opts){
     bienResults.push({bien:b,colsDmtg});
   }
 
-  // Contribution de sécurité immobilière : plancher de 15 € par donateur (art. 879 CGI)
-  for(let di=0;di<sgNbDonateurs;di++){
-    const keysDi=colKeys.filter(k=>k.startsWith(di+'_'));
-    const csiDi=keysDi.reduce((s2,k)=>s2+bienColTPF[k].csi,0);
-    if(csiDi>0&&csiDi<CSI_MIN){
-      const first=keysDi.find(k=>bienColTPF[k].csi>0)||keysDi[0];
-      bienColTPF[first].csi+=CSI_MIN-csiDi;
+  // Contribution de sécurité immobilière : un acte = une formalité de publicité
+  // foncière = une seule contribution, donc un seul minimum de perception pour
+  // l'ensemble de l'acte, quel que soit le nombre de donateurs (CGI art. 879)
+  {
+    const csiTot=colKeys.reduce((s2,k)=>s2+bienColTPF[k].csi,0);
+    if(csiTot>0&&csiTot<CSI_MIN){
+      const first=colKeys.find(k=>bienColTPF[k].csi>0)||colKeys[0];
+      bienColTPF[first].csi+=CSI_MIN-csiTot;
     }
   }
 
